@@ -25,7 +25,13 @@
 
             <ul class="menu">
                 <li><a href="#inicio">Início</a></li>
-                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#personalizadas">Catálogo</a></li>
+                <li>
+                    <a href="#carrinho" id="link-carrinho" aria-label="Carrinho: 0 itens">
+                        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                        <span class="contador-carrinho" id="contador-carrinho">0</span>
+                    </a>
+                </li>
                 <li><a href="#sobre">Sobre Nós</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
@@ -36,33 +42,112 @@
 
     <!-- BANNER -->
     <section class="banner" id="inicio">
-
-        <div class="banner-conteudo">
-            <h1>G&amp;M Personalizados</h1>
-
-            <p>Faça sua roupa personalizada</p>
-
-            <a class="botao-orcamento"
-               href="https://wa.me/5511981599583"
-               target="_blank">
-
-                <i class="fa-brands fa-whatsapp"></i>
-                FAÇA SEU ORÇAMENTO
-            </a>
+        <div class="banner-arte">
+            <img
+                class="banner-imagem"
+                src="img/baner.png"
+                alt="Banner G&M Personalizados com uma camiseta personalizada e equipamentos de estamparia">
+            <div class="banner-conteudo">
+                <h1>G&amp;M Personalizados</h1>
+                <a class="botao-orcamento"
+                   href="https://wa.me/5511981599583"
+                   target="_blank">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    FAÇA SEU ORÇAMENTO
+                </a>
+            </div>
         </div>
-
     </section>
 
 
-    <!-- CATÁLOGO -->
-    <section class="catalogo" id="catalogo">
+    <!-- ROUPAS PERSONALIZADAS -->
+    <section class="catalogo" id="personalizadas">
 
         <div class="titulo-secao">
-            <span>NOSSOS PRODUTOS</span>
-            <h2>Conheça nosso catálogo</h2>
-            <p>Produtos personalizados feitos especialmente para você.</p>
+            <span>DO SEU JEITO</span>
+            <h2>Roupas personalizadas</h2>
+            <p>Escolha uma peça e crie uma personalização com a sua identidade.</p>
         </div>
 
+        <div class="produtos">
+            <article class="produto">
+                <div class="imagem-produto imagem-com-foto">
+                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                    <img src="img/1-camisa.jpeg" alt="Peça personalizada 1">
+                </div>
+                <h3>Peça personalizada 1</h3>
+                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
+                <button class="botao-comprar" type="button" data-produto="Peça personalizada 1">Comprar</button>
+            </article>
+
+            <article class="produto">
+                <div class="imagem-produto imagem-com-foto">
+                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                    <img src="img/2-blusa.jpeg" alt="Peça personalizada 2">
+                </div>
+                <h3>Peça personalizada 2</h3>
+                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
+                <button class="botao-comprar" type="button" data-produto="Peça personalizada 2">Comprar</button>
+            </article>
+
+            <article class="produto">
+                <div class="imagem-produto">
+                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
+                    <!-- Foto 3: substitua o ícone e o texto por <img src="img/foto-personalizada-3.jpg" alt="Peça personalizada 3"> -->
+                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                    <span>Foto em breve</span>
+                </div>
+                <h3>Peça personalizada 3</h3>
+                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
+                <button class="botao-comprar" type="button" data-produto="Peça personalizada 3">Comprar</button>
+            </article>
+
+            <article class="produto">
+                <div class="imagem-produto">
+                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
+                    <!-- Foto 4: substitua o ícone e o texto por <img src="img/foto-personalizada-4.jpg" alt="Peça personalizada 4"> -->
+                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                    <span>Foto em breve</span>
+                </div>
+                <h3>Peça personalizada 4</h3>
+                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
+                <button class="botao-comprar" type="button" data-produto="Peça personalizada 4">Comprar</button>
+            </article>
+
+            <article class="produto">
+                <div class="imagem-produto">
+                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
+                    <!-- Foto 5: substitua o ícone e o texto por <img src="img/foto-personalizada-5.jpg" alt="Peça personalizada 5"> -->
+                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                    <span>Foto em breve</span>
+                </div>
+                <h3>Peça personalizada 5</h3>
+                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
+                <button class="botao-comprar" type="button" data-produto="Peça personalizada 5">Comprar</button>
+            </article>
+
+            <article class="produto">
+                <div class="imagem-produto">
+                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
+                    <!-- Foto 6: substitua o ícone e o texto por <img src="img/foto-personalizada-6.jpg" alt="Peça personalizada 6"> -->
+                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                    <span>Foto em breve</span>
+                </div>
+                <h3>Peça personalizada 6</h3>
+                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
+                <button class="botao-comprar" type="button" data-produto="Peça personalizada 6">Comprar</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ROUPAS ESPORTIVAS -->
+    <section class="catalogo" id="esportivas">
+
+        <div class="titulo-secao">
+            <span>PARA TREINAR</span>
+            <h2>Roupas esportivas</h2>
+            <p>Confira nossas opções para treinos, atividades e momentos de lazer.</p>
+        </div>
 
         <div class="produtos">
 
@@ -227,42 +312,114 @@
         <form class="formulario-compra" id="formulario-compra">
             <button class="fechar-modal" type="button" aria-label="Fechar formulário">&times;</button>
 
-            <span class="modal-etiqueta">QUASE LÁ</span>
-            <h2 id="titulo-modal-compra">Continuar pelo WhatsApp</h2>
-            <p class="modal-descricao">Informe seus dados para enviarmos seu pedido.</p>
+            <span class="modal-etiqueta" id="etiqueta-etapa">ESCOLHA SUA PEÇA</span>
+            <h2 id="titulo-modal-compra">Monte seu pedido</h2>
 
-            <p class="produto-selecionado">
-                Produto escolhido: <strong id="produto-selecionado"></strong>
-            </p>
+            <section class="etapa-compra" id="etapa-produto">
+                <p class="produto-selecionado">
+                    Produto escolhido: <strong id="produto-selecionado"></strong>
+                </p>
 
-            <label for="nome-comprador">Seu nome</label>
-            <input
-                id="nome-comprador"
-                name="nome"
-                type="text"
-                autocomplete="name"
-                maxlength="100"
-                required>
+                <p class="descricao-produto" id="descricao-produto">
+                    Adicione aqui uma breve descrição deste produto.
+                </p>
 
-            <label for="cep-comprador">CEP</label>
-            <input
-                id="cep-comprador"
-                name="cep"
-                type="text"
-                inputmode="numeric"
-                autocomplete="postal-code"
-                placeholder="00000-000"
-                pattern="[0-9]{5}-?[0-9]{3}"
-                title="Digite um CEP com 8 números."
-                maxlength="9"
-                required>
+                <div class="opcoes-produto">
+                    <label for="tamanho-produto">Tamanho</label>
+                    <select id="tamanho-produto" name="tamanho" required>
+                        <option value="" selected disabled>Selecione o tamanho</option>
+                        <option value="P">P</option>
+                        <option value="M">M</option>
+                        <option value="G">G</option>
+                        <option value="GG">GG</option>
+                        <option value="XG">XG</option>
+                        <option value="Único">Único</option>
+                    </select>
 
-            <button class="botao-continuar" type="submit">
-                Continuar para o WhatsApp
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            </button>
+                    <label for="quantidade-produto">Quantidade</label>
+                    <input
+                        id="quantidade-produto"
+                        name="quantidade"
+                        type="number"
+                        min="1"
+                        max="99"
+                        value="1"
+                        required>
+                </div>
+
+                <button class="botao-continuar" id="avancar-compra" type="button">
+                    Próximo
+                </button>
+            </section>
+
+            <section class="etapa-compra" id="etapa-dados" hidden>
+                <p class="modal-descricao">
+                    Nome e CEP só são necessários para enviar pelo WhatsApp. Você pode adicionar ao carrinho sem preencher.
+                </p>
+
+                <label for="nome-comprador">Seu nome</label>
+                <input
+                    id="nome-comprador"
+                    name="nome"
+                    type="text"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="100">
+
+                <label for="cep-comprador">CEP</label>
+                <input
+                    id="cep-comprador"
+                    name="cep"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="postal-code"
+                    placeholder="00000-000"
+                    pattern="[0-9]{5}-?[0-9]{3}"
+                    title="Digite um CEP com 8 números."
+                    maxlength="9">
+
+                <label for="referencia-comprador">Complemento ou referência (opcional)</label>
+                <input
+                    id="referencia-comprador"
+                    name="referencia"
+                    type="text"
+                    autocomplete="address-line2"
+                    maxlength="100">
+
+                <div class="acoes-compra">
+                    <button class="botao-secundario" id="voltar-compra" type="button">Voltar</button>
+                    <button class="botao-continuar" id="adicionar-carrinho" type="button">
+                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
+                        Adicionar ao carrinho
+                    </button>
+                    <button class="botao-continuar botao-whatsapp" id="enviar-whatsapp" type="button">
+                        Ir para o WhatsApp
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </section>
         </form>
     </dialog>
+
+    <!-- CARRINHO -->
+    <section class="carrinho" id="carrinho" aria-labelledby="titulo-carrinho">
+        <div class="titulo-secao">
+            <span>SEU PEDIDO</span>
+            <h2 id="titulo-carrinho">Carrinho de compras</h2>
+            <p>Confira os produtos escolhidos antes de finalizar.</p>
+        </div>
+
+        <p class="carrinho-vazio" id="carrinho-vazio">Seu carrinho está vazio.</p>
+        <p class="status-carrinho" id="status-carrinho" role="status" aria-live="polite"></p>
+        <div class="itens-carrinho" id="itens-carrinho" aria-live="polite"></div>
+        <div class="resumo-carrinho" id="resumo-carrinho" hidden>
+            <p><strong id="total-itens-carrinho">0 itens</strong> no carrinho</p>
+            <button class="botao-continuar botao-whatsapp" id="finalizar-carrinho" type="button">
+                Finalizar pedido pelo WhatsApp
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            </button>
+        </div>
+    </section>
 
 
     <!-- SOBRE NÓS -->
