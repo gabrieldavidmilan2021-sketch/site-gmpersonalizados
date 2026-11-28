@@ -90,62 +90,90 @@ header {
     color: #f4b400;
 }
 
+.contador-carrinho {
+    display: inline-grid;
+    min-width: 22px;
+    height: 22px;
+    margin-left: 6px;
+    padding: 0 5px;
+    place-items: center;
+    border-radius: 999px;
+    background: #f4b400;
+    color: #080808;
+    font-size: 0.75rem;
+}
+
+.menu li:nth-child(3) a {
+    gap: 6px;
+}
+
+.menu li:nth-child(3) a:hover .contador-carrinho {
+    background: white;
+}
+
 
 /* =========================
    BANNER
 ========================= */
 
 .banner {
-    min-height: clamp(460px, 72vh, 720px);
-    min-height: clamp(460px, 72svh, 720px);
-    padding: clamp(48px, 8vw, 90px) 20px;
-
+    --altura-cabecalho: 92px;
+    height: calc(100vh - var(--altura-cabecalho));
+    height: calc(100svh - var(--altura-cabecalho));
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-
     text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 28%, rgba(244, 180, 0, 0.035), transparent 62%),
+        linear-gradient(180deg, #070707 0%, #0a0907 62%, #101010 100%);
+}
 
-    background-color: #080808;
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.58),
-            rgba(0, 0, 0, 0.72)
-        ),
-        url("../img/baner.png"),
-        radial-gradient(circle at center, #2b230b, #080808 70%);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
+.banner-arte {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.banner-imagem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.66) saturate(0.92);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 94%, transparent 100%);
 }
 
 .banner-conteudo {
-    width: min(100%, 1100px);
-    padding: 20px 0;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(12px, 2vw, 22px);
+    padding: 20px;
 }
 
-.banner h1 {
-    font-size: clamp(2.5rem, 9vw, 6rem);
+.banner-conteudo h1 {
+    color: #ffffff;
+    font-size: clamp(1.6rem, 6vw, 5rem);
     line-height: 1.08;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    overflow-wrap: break-word;
+    text-shadow: 0 3px 18px rgba(0, 0, 0, 0.95);
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: rgba(8, 8, 8, 0.28);
+    backdrop-filter: blur(2px);
 }
 
-.banner h1::after {
-    content: "";
-    display: block;
-    width: min(120px, 30vw);
-    height: 4px;
-    background: #f4b400;
-    margin: 20px auto;
-}
-
-.banner p {
-    color: #cccccc;
-    font-size: clamp(1rem, 2vw, 1.15rem);
-    line-height: 1.7;
-    margin-bottom: 35px;
+.banner-conteudo .botao-orcamento {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
 }
 
 
@@ -521,12 +549,34 @@ header {
     color: #f4b400;
 }
 
-.formulario-compra label {
+.descricao-produto {
+    min-height: 72px;
+    padding: 14px;
+    border-left: 3px solid #f4b400;
+    border-radius: 4px;
+    background: #222222;
+    color: #bbbbbb;
+    line-height: 1.5;
+}
+
+.etapa-compra:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.etapa-compra[hidden] {
+    display: none;
+}
+
+.formulario-compra label,
+.opcoes-produto label {
     margin-top: 4px;
     font-weight: bold;
 }
 
-.formulario-compra input {
+.formulario-compra input,
+.formulario-compra select {
     width: 100%;
     min-height: 48px;
     padding: 12px;
@@ -537,7 +587,8 @@ header {
     font: inherit;
 }
 
-.formulario-compra input:focus {
+.formulario-compra input:focus,
+.formulario-compra select:focus {
     border-color: #f4b400;
     outline: 2px solid rgba(244, 180, 0, 0.25);
 }
@@ -549,6 +600,62 @@ header {
 .botao-continuar {
     width: 100%;
     margin-top: 8px;
+}
+
+.opcoes-produto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+.opcoes-produto label {
+    margin: 0;
+}
+
+.opcoes-produto select,
+.opcoes-produto input {
+    grid-row: 2;
+}
+
+.acoes-compra {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.acoes-compra .botao-continuar {
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.acoes-compra .botao-whatsapp {
+    grid-column: 1 / -1;
+}
+
+.acoes-compra [hidden] {
+    display: none;
+}
+
+.botao-secundario {
+    min-height: 48px;
+    padding: 10px 16px;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao-secundario:hover {
+    border-color: #f4b400;
+    color: #f4b400;
 }
 
 .botao-continuar i {
@@ -563,8 +670,102 @@ header {
 }
 
 .botao-comprar:active,
-.botao-continuar:active {
+.botao-continuar:active,
+.botao-secundario:active {
     transform: translateY(0);
+}
+
+.carrinho {
+    padding: clamp(52px, 8vw, 88px) clamp(16px, 4vw, 25px);
+    background: #101010;
+}
+
+.carrinho-vazio,
+.itens-carrinho,
+.resumo-carrinho {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.carrinho-vazio {
+    padding: 24px;
+    border: 1px dashed #444444;
+    border-radius: 8px;
+    color: #aaaaaa;
+    text-align: center;
+}
+
+.itens-carrinho {
+    display: grid;
+    gap: 12px;
+}
+
+.item-carrinho {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    background: #171717;
+}
+
+.item-carrinho h3 {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.item-carrinho p {
+    color: #aaaaaa;
+    line-height: 1.5;
+}
+
+.status-carrinho {
+    max-width: 900px;
+    min-height: 1.5em;
+    margin: 0 auto 12px;
+    color: #f4b400;
+    text-align: center;
+}
+
+.remover-item {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #555555;
+    border-radius: 6px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+.remover-item:hover {
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+}
+
+.resumo-carrinho:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.resumo-carrinho p {
+    color: #cccccc;
+}
+
+.resumo-carrinho .botao-continuar {
+    width: auto;
+    margin: 0;
+}
+
+.acoes-carrinho {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
 }
 
 /* =========================
@@ -753,17 +954,24 @@ footer .slogan {
 @media (max-width: 760px) {
 
     .navbar {
-        flex-direction: column;
+        min-height: 72px;
+        flex-direction: row;
         justify-content: center;
         gap: 8px;
-        padding: 12px 16px;
+        padding: 8px 12px;
+    }
+
+    .logo img {
+        width: 52px;
+        height: 52px;
     }
 
     .menu {
-        width: min(100%, 460px);
+        width: auto;
+        flex: 1;
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 2px;
         justify-content: center;
     }
 
@@ -776,36 +984,27 @@ footer .slogan {
     }
 
     .banner {
-        min-height: clamp(380px, 62vh, 520px);
-        min-height: clamp(380px, 62svh, 520px);
-        background-position: center;
+        --altura-cabecalho: 72px;
+        height: clamp(250px, 42vh, 380px);
+        height: clamp(250px, 42svh, 380px);
+    }
+
+    .banner-imagem {
+        object-fit: cover;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 }
 
 @media (max-width: 520px) {
 
-    .banner {
-        min-height: clamp(360px, 58vh, 480px);
-        min-height: clamp(360px, 58svh, 480px);
-        padding: 38px 16px;
-        background-position: center;
-        background-size: cover;
+    .acoes-compra {
+        grid-template-columns: 1fr;
     }
 
     .banner-conteudo {
-        width: min(100%, 560px);
-        padding: 12px 0;
-    }
-
-    .banner h1 {
-        font-size: clamp(2rem, 9vw, 3.5rem);
-        line-height: 1.05;
-        margin-bottom: 14px;
-    }
-
-    .banner p {
-        font-size: clamp(0.95rem, 4vw, 1.1rem);
-        margin-bottom: 22px;
+        width: 100%;
+        padding: 12px;
     }
 
     .botao-orcamento {
@@ -815,7 +1014,7 @@ footer .slogan {
     }
 
     .catalogo {
-        padding: 44px 14px;
+        padding: 24px 14px 44px;
     }
 
     .titulo-secao {
@@ -884,6 +1083,40 @@ footer .slogan {
         font-size: clamp(0.72rem, 3vw, 0.85rem);
     }
 
+    .carrinho {
+        padding: 42px 14px;
+    }
+
+    .item-carrinho {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .item-carrinho p {
+        font-size: 0.85rem;
+    }
+
+    .item-carrinho .remover-item {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .resumo-carrinho:not([hidden]) {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .acoes-carrinho {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .resumo-carrinho .botao-continuar {
+        width: 100%;
+    }
+
     .estampas {
         padding: 42px 14px;
     }
@@ -946,8 +1179,7 @@ footer .slogan {
     }
 
     .menu {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 300px;
+        gap: 0;
     }
 
     .menu a {
@@ -957,10 +1189,6 @@ footer .slogan {
     .sobre,
     .contato {
         padding-inline: 14px;
-    }
-
-    .banner h1 {
-        font-size: clamp(1.9rem, 8.5vw, 2.2rem);
     }
 
     .produtos {
@@ -998,12 +1226,9 @@ footer .slogan {
     .botao-comprar {
         font-size: 0.72rem;
     }
-}
 
-@media (max-height: 480px) and (orientation: landscape) {
-
-    .banner {
-        min-height: 390px;
+    .menu {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
