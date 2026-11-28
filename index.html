@@ -6,7 +6,7 @@
 
     <title>G&M Personalizados</title>
 
-    <link rel="stylesheet" href="css/style.css?v=20261128">
+    <link rel="stylesheet" href="css/style.css?v=nav-20261128b">
 
     <!-- Ícones -->
     <link rel="stylesheet"
@@ -16,26 +16,50 @@
 <body>
 
     <!-- NAVBAR -->
-    <header>
+    <header class="site-header">
         <nav class="navbar">
-
-            <a href="#inicio" class="logo">
+            <a href="#inicio" class="logo" aria-label="G&M Personalizados - início">
                 <img src="img/logo.png" alt="Logo G&M Personalizados">
+                <span class="logo-texto">
+                    <strong>G&amp;M <span>PERSONALIZADOS</span></strong>
+                    <small>Sua arte, sua identidade</small>
+                </span>
             </a>
 
-            <ul class="menu">
-                <li><a href="#inicio">Início</a></li>
-                <li><a href="#personalizadas">Catálogo</a></li>
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Abrir menu"
+                aria-controls="menu-principal"
+                aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="menu" id="menu-principal">
+                <li><a href="#inicio" class="link-menu ativo" aria-current="page">Início</a></li>
+                <li><a href="#personalizadas" class="link-menu">Catálogo</a></li>
                 <li>
-                    <a href="#carrinho" id="link-carrinho" aria-label="Carrinho: 0 itens">
+                    <a href="#carrinho" class="link-menu link-carrinho" id="link-carrinho" aria-label="Carrinho: 0 itens">
+                        <span>Carrinho</span>
                         <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
                         <span class="contador-carrinho" id="contador-carrinho">0</span>
                     </a>
                 </li>
-                <li><a href="#sobre">Sobre Nós</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#sobre" class="link-menu">Sobre</a></li>
+                <li><a href="#contato" class="link-menu">Contato</a></li>
             </ul>
 
+            <a
+                class="nav-cta"
+                href="https://wa.me/5511981599583"
+                target="_blank"
+                rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                <span>Faça seu pedido</span>
+            </a>
         </nav>
     </header>
 
@@ -530,7 +554,7 @@
 
     </a>
 
-    <script src="js/script.js?v=20261128"></script>
+    <script src="js/script.js?v=nav-20261128b"></script>
 
 </body>
 </html>

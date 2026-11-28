@@ -17,6 +17,9 @@ const totalItensCarrinho = document.querySelector("#total-itens-carrinho");
 const contadorCarrinho = document.querySelector("#contador-carrinho");
 const linkCarrinho = document.querySelector("#link-carrinho");
 const statusCarrinho = document.querySelector("#status-carrinho");
+const siteHeader = document.querySelector(".site-header");
+const menuToggle = document.querySelector("#menu-toggle");
+const linksMenu = [...document.querySelectorAll(".link-menu")];
 const CHAVE_CARRINHO = "gm-personalizados-carrinho";
 const CHAVE_CLIENTE = "gm-personalizados-cliente";
 const itensCarrinho = [];
@@ -24,6 +27,87 @@ const itensCarrinho = [];
 let produtoAtual = "";
 let dadosCliente = null;
 let modoCheckoutCarrinho = false;
+
+function fecharMenu() {
+    siteHeader.classList.remove("menu-aberto");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menu");
+}
+
+menuToggle.addEventListener("click", () => {
+    const aberto = siteHeader.classList.toggle("menu-aberto");
+    menuToggle.setAttribute("aria-expanded", String(aberto));
+    menuToggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+});
+
+linksMenu.forEach(link => {
+    link.addEventListener("click", fecharMenu);
+});
+
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") {
+        fecharMenu();
+    }
+});
+
+document.addEventListener("click", evento => {
+    if (!siteHeader.contains(evento.target)) {
+        fecharMenu();
+    }
+});
+
+if ("IntersectionObserver" in window) {
+    const observadorSecoes = new IntersectionObserver(entradas => {
+        const secaoAtiva = entradas
+            .filter(entrada => entrada.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!secaoAtiva) {
+            return;
+        }
+
+        linksMenu.forEach(link => {
+            const ativo = link.getAttribute("href") === `#${secaoAtiva.target.id}`;
+            link.classList.toggle("ativo", ativo);
+
+            if (ativo) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }, {
+        rootMargin: "-30% 0px -55% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1]
+    });
+
+    linksMenu.forEach(link => {
+        const secao = document.querySelector(link.getAttribute("href"));
+        if (secao) {
+            observadorSecoes.observe(secao);
+        }
+    });
+}
+
+let quadroProgressoAgendado = false;
+
+function atualizarProgressoPagina() {
+    if (quadroProgressoAgendado) {
+        return;
+    }
+
+    quadroProgressoAgendado = true;
+    window.requestAnimationFrame(() => {
+        const alturaRolavel = document.documentElement.scrollHeight - window.innerHeight;
+        const progresso = alturaRolavel > 0 ? window.scrollY / alturaRolavel : 0;
+        siteHeader.style.setProperty("--scroll-progress", progresso.toFixed(3));
+        quadroProgressoAgendado = false;
+    });
+}
+
+window.addEventListener("scroll", atualizarProgressoPagina, { passive: true });
+window.addEventListener("resize", atualizarProgressoPagina);
+atualizarProgressoPagina();
 
 function carregarCarrinho() {
     try {

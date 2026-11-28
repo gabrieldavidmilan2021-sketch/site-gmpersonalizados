@@ -15,7 +15,7 @@ img {
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 20px;
+    scroll-padding-top: 92px;
 }
 
 body {
@@ -41,74 +41,171 @@ a:focus-visible {
 ========================= */
 
 header {
-    width: 100%;
-    background: #050505;
-    border-bottom: 2px solid #f4b400;
+    --scroll-progress: 0;
     position: sticky;
     top: 0;
     z-index: 1000;
+    width: 100%;
+    background: rgba(8, 8, 8, 0.9);
+    border-bottom: 1px solid rgba(244, 180, 0, 0.2);
+    backdrop-filter: blur(18px);
+}
+
+header::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #f4b400, #fff1b7, #f4b400);
+    content: "";
+    transform: scaleX(var(--scroll-progress));
+    transform-origin: left;
 }
 
 .navbar {
-    max-width: 1200px;
-    min-height: 85px;
+    position: relative;
+    max-width: 1280px;
+    min-height: 82px;
     margin: auto;
-    padding: 10px 25px;
-
+    padding: 10px clamp(16px, 3vw, 32px);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: clamp(12px, 2vw, 28px);
+}
+
+.logo {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 11px;
+    color: white;
+    text-decoration: none;
 }
 
 .logo img {
-    width: clamp(52px, 6vw, 70px);
-    height: clamp(52px, 6vw, 70px);
+    width: 56px;
+    height: 56px;
+    padding: 3px;
     object-fit: contain;
     border-radius: 50%;
+    background: linear-gradient(145deg, #f4b400, #6f4a00);
+    box-shadow: 0 0 20px rgba(244, 180, 0, 0.17);
+}
+
+.logo-texto {
+    display: grid;
+    gap: 3px;
+}
+
+.logo-texto strong {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.logo-texto strong span {
+    color: #f4b400;
+}
+
+.logo-texto small {
+    color: #9c9c9c;
+    font-size: 0.69rem;
+    letter-spacing: 0.035em;
 }
 
 .menu {
+    flex: 0 1 auto;
     display: flex;
-    list-style: none;
     align-items: center;
     justify-content: center;
-    gap: clamp(14px, 2.5vw, 30px);
+    gap: 4px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    list-style: none;
 }
 
-.menu a {
+.menu a.link-menu {
     display: inline-flex;
-    min-height: 44px;
+    min-height: 42px;
     align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border-radius: 999px;
     text-decoration: none;
-    color: white;
-    font-weight: bold;
-    transition: 0.3s;
+    color: #c9c9c9;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 
-.menu a:hover {
-    color: #f4b400;
+.menu a.link-menu:hover,
+.menu a.link-menu.ativo {
+    color: #111;
+    background: #f4b400;
+}
+
+.menu a.link-menu:hover {
+    transform: translateY(-1px);
+}
+
+.link-carrinho {
+    white-space: nowrap;
 }
 
 .contador-carrinho {
     display: inline-grid;
     min-width: 22px;
     height: 22px;
-    margin-left: 6px;
-    padding: 0 5px;
+    padding: 0 6px;
     place-items: center;
     border-radius: 999px;
-    background: #f4b400;
-    color: #080808;
+    background: #fff;
+    color: #111;
     font-size: 0.75rem;
+    font-weight: 800;
 }
 
-.menu li:nth-child(3) a {
-    gap: 6px;
+.menu a.link-menu.ativo .contador-carrinho,
+.menu a.link-menu:hover .contador-carrinho {
+    background: #111;
+    color: #f4b400;
 }
 
-.menu li:nth-child(3) a:hover .contador-carrinho {
-    background: white;
+.nav-cta {
+    display: inline-flex;
+    flex-shrink: 0;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 17px;
+    border: 1px solid rgba(244, 180, 0, 0.65);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f4b400, #ffcf40);
+    box-shadow: 0 5px 18px rgba(244, 180, 0, 0.17);
+    color: #111;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(244, 180, 0, 0.3);
+}
+
+.nav-cta i {
+    font-size: 1.15rem;
+}
+
+.menu-toggle {
+    display: none;
 }
 
 
@@ -953,36 +1050,6 @@ footer .slogan {
 
 @media (max-width: 760px) {
 
-    .navbar {
-        min-height: 72px;
-        flex-direction: row;
-        justify-content: center;
-        gap: 8px;
-        padding: 8px 12px;
-    }
-
-    .logo img {
-        width: 52px;
-        height: 52px;
-    }
-
-    .menu {
-        width: auto;
-        flex: 1;
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 2px;
-        justify-content: center;
-    }
-
-    .menu a {
-        width: 100%;
-        justify-content: center;
-        padding: 4px;
-        font-size: clamp(0.72rem, 2.3vw, 0.9rem);
-        text-align: center;
-    }
-
     .banner {
         --altura-cabecalho: 72px;
         height: clamp(250px, 42vh, 380px);
@@ -993,6 +1060,105 @@ footer .slogan {
         object-fit: cover;
         -webkit-mask-image: none;
         mask-image: none;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .navbar {
+        min-height: 72px;
+        gap: 12px;
+        padding: 8px 16px;
+    }
+
+    .logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 1px solid rgba(244, 180, 0, 0.38);
+        border-radius: 14px;
+        background: rgba(244, 180, 0, 0.09);
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        width: 19px;
+        height: 2px;
+        border-radius: 2px;
+        background: #f4b400;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .site-header.menu-aberto .menu-toggle span:first-child {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .site-header.menu-aberto .menu-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .site-header.menu-aberto .menu-toggle span:last-child {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 12px;
+        left: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 10px;
+        border: 1px solid rgba(244, 180, 0, 0.25);
+        border-radius: 18px;
+        background: rgba(15, 15, 15, 0.98);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px) scale(0.98);
+        transform-origin: top right;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        visibility: hidden;
+    }
+
+    .site-header.menu-aberto .menu {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        visibility: visible;
+    }
+
+    .menu li,
+    .menu a.link-menu {
+        width: 100%;
+    }
+
+    .menu a.link-menu {
+        min-height: 48px;
+        justify-content: flex-start;
+        padding: 0 16px;
+        border-radius: 12px;
+        font-size: 0.95rem;
+    }
+
+    .link-carrinho {
+        justify-content: flex-start;
+    }
+
+    .nav-cta {
+        display: none;
     }
 }
 
@@ -1175,15 +1341,26 @@ footer .slogan {
 @media (max-width: 360px) {
 
     .navbar {
-        padding-inline: 10px;
+        gap: 8px;
+        padding-inline: 8px;
     }
 
-    .menu {
-        gap: 0;
+    .logo {
+        gap: 8px;
     }
 
-    .menu a {
-        font-size: 0.85rem;
+    .logo img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .logo-texto strong {
+        font-size: 0.75rem;
+        letter-spacing: 0;
+    }
+
+    .logo-texto small {
+        display: none;
     }
 
     .sobre,
@@ -1227,9 +1404,6 @@ footer .slogan {
         font-size: 0.72rem;
     }
 
-    .menu {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
