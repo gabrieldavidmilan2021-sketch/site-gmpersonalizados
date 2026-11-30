@@ -3,558 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>G&M Personalizados</title>
-
-    <link rel="stylesheet" href="css/style.css?v=nav-20261128b">
-
-    <!-- Ícones -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>G&amp;M Personalizados | Sua arte, sua identidade</title>
+    <link rel="stylesheet" href="css/style.css?v=site-20261130">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
-
-    <!-- NAVBAR -->
     <header class="site-header">
-        <nav class="navbar">
-            <a href="#inicio" class="logo" aria-label="G&M Personalizados - início">
+        <nav class="navbar" aria-label="Navegação principal">
+            <a href="index.html" class="logo" aria-label="G&M Personalizados - início">
                 <img src="img/logo.png" alt="Logo G&M Personalizados">
-                <span class="logo-texto">
-                    <strong>G&amp;M <span>PERSONALIZADOS</span></strong>
-                    <small>Sua arte, sua identidade</small>
-                </span>
+                <span class="logo-texto"><strong>G&amp;M <span>PERSONALIZADOS</span></strong><small>Sua arte, sua identidade</small></span>
             </a>
-
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-label="Abrir menu"
-                aria-controls="menu-principal"
-                aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false">
+                <span></span><span></span><span></span>
             </button>
-
             <ul class="menu" id="menu-principal">
-                <li><a href="#inicio" class="link-menu ativo" aria-current="page">Início</a></li>
-                <li><a href="#personalizadas" class="link-menu">Catálogo</a></li>
-                <li>
-                    <a href="#carrinho" class="link-menu link-carrinho" id="link-carrinho" aria-label="Carrinho: 0 itens">
-                        <span>Carrinho</span>
-                        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
-                        <span class="contador-carrinho" id="contador-carrinho">0</span>
-                    </a>
-                </li>
-                <li><a href="#sobre" class="link-menu">Sobre</a></li>
-                <li><a href="#contato" class="link-menu">Contato</a></li>
+                <li><a href="index.html" class="link-menu ativo" aria-current="page">Início</a></li>
+                <li><a href="paginas/personalizadas.html" class="link-menu">Personalizadas</a></li>
+                <li><a href="paginas/roupas.html" class="link-menu">Roupas</a></li>
+                <li><a href="paginas/carrinho.html" class="link-menu link-carrinho" id="link-carrinho" aria-label="Carrinho: 0 itens"><span>Carrinho</span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="contador-carrinho" id="contador-carrinho">0</span></a></li>
             </ul>
-
-            <a
-                class="nav-cta"
-                href="https://wa.me/5511981599583"
-                target="_blank"
-                rel="noopener noreferrer">
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                <span>Faça seu pedido</span>
+            <a class="nav-cta" href="https://wa.me/5511981599583" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Faça seu pedido</span>
             </a>
         </nav>
     </header>
 
-
-    <!-- BANNER -->
-    <section class="banner" id="inicio">
-        <div class="banner-arte">
-            <img
-                class="banner-imagem"
-                src="img/baner.png"
-                alt="Banner G&M Personalizados com uma camiseta personalizada e equipamentos de estamparia">
-            <div class="banner-conteudo">
-                <a class="botao-orcamento"
-                   href="https://wa.me/5511981599583"
-                   target="_blank">
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                    FAÇA SEU ORÇAMENTO
-                </a>
+    <main>
+        <section class="banner" id="inicio">
+            <div class="banner-arte">
+                <img class="banner-imagem" src="img/baner.png" alt="Peça personalizada da G&M">
+                <div class="banner-conteudo">
+                    <span class="banner-etiqueta"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> SUA IDEIA, DO SEU JEITO</span>
+                    <h1>Vista uma ideia <span>que é sua.</span></h1>
+                    <p>Roupas personalizadas e peças para o dia a dia, feitas para combinar com você.</p>
+                    <div class="banner-acoes">
+                        <a class="botao-orcamento" href="paginas/personalizadas.html"><i class="fa-solid fa-shirt" aria-hidden="true"></i> VER PERSONALIZADAS</a>
+                        <a class="botao-ver-catalogo" href="paginas/roupas.html">Conhecer as roupas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <section class="beneficios" aria-label="Vantagens G&M Personalizados">
+            <article class="beneficio"><span class="beneficio-icone"><i class="fa-solid fa-shirt" aria-hidden="true"></i></span><span><strong>Feito para você</strong><small>Personalize do seu jeito</small></span></article>
+            <article class="beneficio"><span class="beneficio-icone"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><strong>Atendimento direto</strong><small>Converse com a gente</small></span></article>
+            <article class="beneficio"><span class="beneficio-icone"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span><span><strong>Escolha sua estampa</strong><small>Opções à pronta entrega</small></span></article>
+        </section>
 
-    <!-- ROUPAS PERSONALIZADAS -->
-    <section class="catalogo" id="personalizadas">
+        <section class="catalogo">
+            <div class="titulo-secao">
+                <span>DESTAQUES</span>
+                <h2>Principais produtos</h2>
+                <p>Escolha um produto, selecione tamanho e quantidade e adicione ao carrinho.</p>
+            </div>
+            <div class="produtos">
+                <article class="produto">
+                    <div class="imagem-produto"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Espaço para foto</span><!-- Adicione uma imagem: <img src="img/nome-do-arquivo.jpg" alt="Camiseta personalizada"> --></div>
+                    <h3>Camiseta personalizada</h3><p>Uma peça criada com a sua arte e identidade.</p>
+                    <button class="botao-comprar" type="button" data-produto="Camiseta personalizada">Comprar</button>
+                </article>
+                <article class="produto">
+                    <div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><!-- Adicione uma imagem: <img src="img/nome-do-arquivo.jpg" alt="Estampa pronta"> --></div>
+                    <h3>Estampa pronta</h3><p>Escolha uma opção de estampa disponível no catálogo.</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta">Comprar</button>
+                </article>
+                <article class="produto">
+                    <div class="imagem-produto"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Espaço para foto</span><!-- Adicione uma imagem: <img src="img/nome-do-arquivo.jpg" alt="Roupa casual"> --></div>
+                    <h3>Roupas para sair</h3><p>Encontre uma nova peça para o seu dia a dia.</p>
+                    <button class="botao-comprar" type="button" data-produto="Roupa casual">Comprar</button>
+                </article>
+            </div>
+            <div class="atalhos-catalogo">
+                <a class="botao-continuar" href="paginas/personalizadas.html">Ver roupas personalizadas</a>
+                <a class="botao-secundario" href="paginas/roupas.html">Ver roupas casuais</a>
+            </div>
+        </section>
 
-        <div class="titulo-secao">
-            <span>DO SEU JEITO</span>
-            <h2>Roupas personalizadas</h2>
-            <p>Escolha uma peça e crie uma personalização com a sua identidade.</p>
-        </div>
+        <section class="sobre">
+            <div class="sobre-texto">
+                <span>QUEM SOMOS</span><h2>Sobre a G&amp;M Personalizados</h2>
+                <p>Transformamos ideias em peças únicas e oferecemos roupas para acompanhar você no dia a dia. Escolha seus produtos e fale com a gente pelo WhatsApp para finalizar o pedido.</p>
+            </div>
+        </section>
+    </main>
 
-        <div class="produtos">
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <img src="img/1-camisa.jpeg" alt="Peça personalizada 1">
-                </div>
-                <h3>Peça personalizada 1</h3>
-                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Peça personalizada 1">Comprar</button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <img src="img/2-blusa.jpeg" alt="Peça personalizada 2">
-                </div>
-                <h3>Peça personalizada 2</h3>
-                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Peça personalizada 2">Comprar</button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto">
-                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
-                    <!-- Foto 3: substitua o ícone e o texto por <img src="img/foto-personalizada-3.jpg" alt="Peça personalizada 3"> -->
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Foto em breve</span>
-                </div>
-                <h3>Peça personalizada 3</h3>
-                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Peça personalizada 3">Comprar</button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto">
-                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
-                    <!-- Foto 4: substitua o ícone e o texto por <img src="img/foto-personalizada-4.jpg" alt="Peça personalizada 4"> -->
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Foto em breve</span>
-                </div>
-                <h3>Peça personalizada 4</h3>
-                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Peça personalizada 4">Comprar</button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto">
-                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
-                    <!-- Foto 5: substitua o ícone e o texto por <img src="img/foto-personalizada-5.jpg" alt="Peça personalizada 5"> -->
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Foto em breve</span>
-                </div>
-                <h3>Peça personalizada 5</h3>
-                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Peça personalizada 5">Comprar</button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto">
-                    <!-- Para adaptar ao tamanho da foto, adicione imagem-com-foto a esta div ao inserir o img indicado. -->
-                    <!-- Foto 6: substitua o ícone e o texto por <img src="img/foto-personalizada-6.jpg" alt="Peça personalizada 6"> -->
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Foto em breve</span>
-                </div>
-                <h3>Peça personalizada 6</h3>
-                <p>Personalize esta peça com sua arte, cores ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Peça personalizada 6">Comprar</button>
-            </article>
-        </div>
-    </section>
-
-    <!-- ROUPAS ESPORTIVAS -->
-    <section class="catalogo" id="esportivas">
-
-        <div class="titulo-secao">
-            <span>PARA TREINAR</span>
-            <h2>Roupas esportivas</h2>
-            <p>Confira nossas opções para treinos, atividades e momentos de lazer.</p>
-        </div>
-
-        <div class="produtos">
-
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                  <img src="img/2.png" alt="Camiseta personalizada">
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Adicione a foto do produto</span>
-                </div>
-
-                <h3>Camiseta personalizada</h3>
-                <p>Uma camiseta feita com a sua arte, estampa ou identidade.</p>
-                <button class="botao-comprar" type="button" data-produto="Camiseta personalizada">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                    <img src="img/4.png" alt="Regata personalizada">
-                    <i class="fa-solid fa-person-running" aria-hidden="true"></i>
-                    <span>Adicione a foto do produto</span>
-                </div>
-
-                <h3>Regata personalizada</h3>
-                <p>Personalize sua regata com cores e estampas do seu jeito.</p>
-                <button class="botao-comprar" type="button" data-produto="Regata personalizada">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                   <img src="img/3.png" alt="Cropped personalizado">
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Adicione a foto do produto</span>
-                </div>
-
-                <h3>Cropped personalizado</h3>
-                <p>Um modelo personalizado para combinar com o seu estilo.</p>
-                <button class="botao-comprar" type="button" data-produto="Cropped personalizado">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                   <img src="img/1.png" alt="Calça de capoeira">
-                    <i class="fa-solid fa-person" aria-hidden="true"></i>
-                    <span>Adicione a foto do produto</span>
-                </div>
-
-                <h3>Calça de capoeira</h3>
-                <p>Calça para acompanhar seus treinos e rodas de capoeira.</p>
-                <button class="botao-comprar" type="button" data-produto="Calça de capoeira">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="produto">
-                <div class="imagem-produto imagem-com-foto">
-                   <img src="img/5.png" alt="Camisa de compressão">
-                    <i class="fa-solid fa-shirt" aria-hidden="true"></i>
-                    <span>Adicione a foto do produto</span>
-                </div>
-
-                <h3>Camisa de compressão</h3>
-                <p>Conforto e liberdade de movimento para treinos e atividades.</p>
-                <button class="botao-comprar" type="button" data-produto="Camisa de compressão">
-                    Comprar
-                </button>
-            </article>
-
-        </div>
-
-    </section>
-
-    <!-- ESTAMPAS À PRONTA ENTREGA -->
-    <section class="estampas" id="estampas">
-        <div class="titulo-secao">
-            <span>ESCOLHA A SUA</span>
-            <h2>Estampas à pronta entrega</h2>
-            <p>Confira as opções disponíveis para personalizar seu pedido.</p>
-        </div>
-
-        <div class="estampas-grid">
-            <article class="estampa-card">
-                <div class="imagem-estampa imagem-com-foto">
-                   <img src="img/opcao1.jpg" alt="Estampa opção 1">
-                    <i class="fa-solid fa-image" aria-hidden="true"></i>
-                    <span>Adicione a imagem da estampa</span>
-                </div>
-                <h3>Opção 1</h3>
-                <button class="botao-comprar" type="button" data-produto="Estampa à pronta entrega - Opção 1">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="estampa-card">
-                <div class="imagem-estampa imagem-com-foto">
-                    <img src="img/opcao2.png" alt="Estampa opção 2">
-                    <i class="fa-solid fa-image" aria-hidden="true"></i>
-                    <span>Adicione a imagem da estampa</span>
-                </div>
-                <h3>Opção 2</h3>
-                <button class="botao-comprar" type="button" data-produto="Estampa à pronta entrega - Opção 2">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="estampa-card">
-                <div class="imagem-estampa imagem-com-foto">
-                   <img src="img/opcao3.png" alt="Estampa opção 3">
-                    <i class="fa-solid fa-image" aria-hidden="true"></i>
-                    <span>Adicione a imagem da estampa</span>
-                </div>
-                <h3>Opção 3</h3>
-                <button class="botao-comprar" type="button" data-produto="Estampa à pronta entrega - Opção 3">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="estampa-card">
-                <div class="imagem-estampa imagem-com-foto">
-                   <img src="img/opcao4.png" alt="Estampa opção 4">
-                    <i class="fa-solid fa-image" aria-hidden="true"></i>
-                    <span>Adicione a imagem da estampa</span>
-                </div>
-                <h3>Opção 4</h3>
-                <button class="botao-comprar" type="button" data-produto="Estampa à pronta entrega - Opção 4">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="estampa-card">
-                <div class="imagem-estampa imagem-com-foto">
-                    <img src="img/opcao5.png" alt="Estampa opção 5">
-                    <i class="fa-solid fa-image" aria-hidden="true"></i>
-                    <span>Adicione a imagem da estampa</span>
-                </div>
-                <h3>Opção 5</h3>
-                <button class="botao-comprar" type="button" data-produto="Estampa à pronta entrega - Opção 5">
-                    Comprar
-                </button>
-            </article>
-
-            <article class="estampa-card">
-                <div class="imagem-estampa imagem-com-foto">
-                 <img src="img/opcao6.png" alt="Estampa opção 6">
-                    <i class="fa-solid fa-image" aria-hidden="true"></i>
-                    <span>Adicione a imagem da estampa</span>
-                </div>
-                <h3>Opção 6</h3>
-                <button class="botao-comprar" type="button" data-produto="Estampa à pronta entrega - Opção 6">
-                    Comprar
-                </button>
-            </article>
-        </div>
-    </section>
+    <footer><img src="img/logo.png" alt="G&M Personalizados"><p>© 2026 G&amp;M Personalizados — Todos os direitos reservados.</p><p class="slogan">Sua arte, sua identidade!</p></footer>
 
     <dialog class="modal-compra" id="modal-compra" aria-labelledby="titulo-modal-compra">
         <form class="formulario-compra" id="formulario-compra">
             <button class="fechar-modal" type="button" aria-label="Fechar formulário">&times;</button>
-
-            <span class="modal-etiqueta" id="etiqueta-etapa">ESCOLHA SUA PEÇA</span>
-            <h2 id="titulo-modal-compra">Monte seu pedido</h2>
-
+            <span class="modal-etiqueta" id="etiqueta-etapa">ESCOLHA SUA PEÇA</span><h2 id="titulo-modal-compra">Monte seu pedido</h2>
             <section class="etapa-compra" id="etapa-produto">
-                <p class="produto-selecionado">
-                    Produto escolhido: <strong id="produto-selecionado"></strong>
-                </p>
-
-                <p class="descricao-produto" id="descricao-produto">
-                    Adicione aqui uma breve descrição deste produto.
-                </p>
-
+                <p class="produto-selecionado">Produto escolhido: <strong id="produto-selecionado"></strong></p>
                 <div class="opcoes-produto">
                     <label for="tamanho-produto">Tamanho</label>
                     <select id="tamanho-produto" name="tamanho" required>
-                        <option value="" selected disabled>Selecione o tamanho</option>
-                        <option value="P">P</option>
-                        <option value="M">M</option>
-                        <option value="G">G</option>
-                        <option value="GG">GG</option>
-                        <option value="XG">XG</option>
-                        <option value="Único">Único</option>
+                        <option value="" selected disabled>Selecione o tamanho</option><option value="P">P</option><option value="M">M</option><option value="G">G</option><option value="GG">GG</option>
                     </select>
-
                     <label for="quantidade-produto">Quantidade</label>
-                    <input
-                        id="quantidade-produto"
-                        name="quantidade"
-                        type="number"
-                        min="1"
-                        max="99"
-                        value="1"
-                        required>
+                    <input id="quantidade-produto" name="quantidade" type="number" min="1" max="99" value="1" required>
                 </div>
-
-                <button class="botao-continuar" id="avancar-compra" type="button">
-                    Próximo
-                </button>
+                <button class="botao-continuar" id="avancar-compra" type="button">Continuar</button>
             </section>
-
             <section class="etapa-compra" id="etapa-dados" hidden>
-                <p class="modal-descricao">
-                    Nome e CEP só são necessários para enviar pelo WhatsApp. Você pode adicionar ao carrinho sem preencher.
-                </p>
-
-                <label for="nome-comprador">Seu nome</label>
-                <input
-                    id="nome-comprador"
-                    name="nome"
-                    type="text"
-                    autocomplete="name"
-                    minlength="2"
-                    maxlength="100">
-
-                <label for="cep-comprador">CEP</label>
-                <input
-                    id="cep-comprador"
-                    name="cep"
-                    type="text"
-                    inputmode="numeric"
-                    autocomplete="postal-code"
-                    placeholder="00000-000"
-                    pattern="[0-9]{5}-?[0-9]{3}"
-                    title="Digite um CEP com 8 números."
-                    maxlength="9">
-
-                <label for="referencia-comprador">Complemento ou referência (opcional)</label>
-                <input
-                    id="referencia-comprador"
-                    name="referencia"
-                    type="text"
-                    autocomplete="address-line2"
-                    maxlength="100">
-
+                <p class="modal-descricao">Preencha seu nome e CEP para enviar o pedido pelo WhatsApp. Para adicionar ao carrinho, os dados são opcionais.</p>
+                <label for="nome-comprador">Seu nome</label><input id="nome-comprador" name="nome" type="text" autocomplete="name" minlength="2" maxlength="100">
+                <label for="cep-comprador">CEP</label><input id="cep-comprador" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" title="Digite um CEP com 8 números." maxlength="9">
+                <label for="referencia-comprador">Complemento ou referência (opcional)</label><input id="referencia-comprador" name="referencia" type="text" autocomplete="address-line2" maxlength="100">
                 <div class="acoes-compra">
                     <button class="botao-secundario" id="voltar-compra" type="button">Voltar</button>
-                    <button class="botao-continuar" id="adicionar-carrinho" type="button">
-                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                        Adicionar ao carrinho
-                    </button>
-                    <button class="botao-continuar botao-whatsapp" id="enviar-whatsapp" type="button">
-                        Ir para o WhatsApp
-                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                    </button>
+                    <button class="botao-continuar" id="adicionar-carrinho" type="button"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Adicionar ao carrinho</button>
+                    <button class="botao-continuar botao-whatsapp" id="enviar-whatsapp" type="button">Finalizar pelo WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button>
                 </div>
             </section>
         </form>
     </dialog>
-
-    <!-- CARRINHO -->
-    <section class="carrinho" id="carrinho" aria-labelledby="titulo-carrinho">
-        <div class="titulo-secao">
-            <span>SEU PEDIDO</span>
-            <h2 id="titulo-carrinho">Carrinho de compras</h2>
-            <p>Confira os produtos escolhidos antes de finalizar.</p>
-        </div>
-
-        <p class="carrinho-vazio" id="carrinho-vazio">Seu carrinho está vazio.</p>
-        <p class="status-carrinho" id="status-carrinho" role="status" aria-live="polite"></p>
-        <div class="itens-carrinho" id="itens-carrinho" aria-live="polite"></div>
-        <div class="resumo-carrinho" id="resumo-carrinho" hidden>
-            <p><strong id="total-itens-carrinho">0 itens</strong> no carrinho</p>
-            <div class="acoes-carrinho">
-                <button class="botao-secundario" id="limpar-carrinho" type="button">Limpar carrinho</button>
-                <button class="botao-continuar botao-whatsapp" id="finalizar-carrinho" type="button">
-                    Finalizar pedido pelo WhatsApp
-                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                </button>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- SOBRE NÓS -->
-    <section class="sobre" id="sobre">
-
-        <div class="sobre-texto">
-
-            <span>QUEM SOMOS</span>
-
-            <h2>Sobre a G&M Personalizados</h2>
-
-            <p>
-                A G&M Personalizados nasceu com o objetivo de transformar
-                ideias em produtos únicos. Trabalhamos com roupas
-                personalizadas para pessoas, grupos, equipes e eventos.
-            </p>
-
-            <p>
-                Nossa missão é oferecer produtos de qualidade, atenção aos
-                detalhes e um atendimento próximo para que cada cliente
-                tenha uma experiência especial.
-            </p>
-
-            <div class="qualidades">
-
-                <div>
-                    <i class="fa-solid fa-star"></i>
-                    <h3>Qualidade</h3>
-                    <p>Produtos feitos com cuidado.</p>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-palette"></i>
-                    <h3>Personalização</h3>
-                    <p>Sua ideia ganha vida.</p>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-heart"></i>
-                    <h3>Dedicação</h3>
-                    <p>Feito especialmente para você.</p>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTATO -->
-    <section class="contato" id="contato">
-
-        <h2>Siga a G&M Personalizados</h2>
-
-        <p>
-            Acompanhe nossos trabalhos e fique por dentro das novidades.
-        </p>
-
-
-        <div class="redes">
-
-            <a href="#" class="instagram">
-                <i class="fa-brands fa-instagram"></i>
-                Instagram
-            </a>
-
-            <a href="#" class="tiktok">
-                <i class="fa-brands fa-tiktok"></i>
-                TikTok
-            </a>
-
-            <a href="#" class="facebook">
-                <i class="fa-brands fa-facebook"></i>
-                Facebook
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- RODAPÉ -->
-    <footer>
-
-        <img src="img/logo.png" alt="G&M Personalizados">
-
-        <p>
-            © 2026 G&M Personalizados — Todos os direitos reservados.
-        </p>
-
-        <p class="slogan">
-            Sua arte, sua camisa!
-        </p>
-
-    </footer>
-
-
-    <!-- BOTÃO FLUTUANTE WHATSAPP -->
-    <a href="https://wa.me/5511981599583"
-       class="whatsapp-flutuante"
-       target="_blank"
-       aria-label="Falar pelo WhatsApp">
-
-        <i class="fa-brands fa-whatsapp"></i>
-
-    </a>
-
-    <script src="js/script.js?v=nav-20261128b"></script>
-
+    <p class="status-carrinho status-global" id="status-carrinho" role="status" aria-live="polite"></p>
+    <a href="https://wa.me/5511981599583" class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+    <script src="js/script.js?v=site-20261130"></script>
 </body>
 </html>

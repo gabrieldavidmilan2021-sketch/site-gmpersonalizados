@@ -1,3 +1,7 @@
+const CHAVE_CARRINHO = "gm-personalizados-carrinho";
+const CHAVE_CLIENTE = "gm-personalizados-cliente";
+const itensCarrinho = [];
+
 const modalCompra = document.querySelector("#modal-compra");
 const formularioCompra = document.querySelector("#formulario-compra");
 const etapaProduto = document.querySelector("#etapa-produto");
@@ -14,100 +18,54 @@ const itensCarrinhoElemento = document.querySelector("#itens-carrinho");
 const carrinhoVazio = document.querySelector("#carrinho-vazio");
 const resumoCarrinho = document.querySelector("#resumo-carrinho");
 const totalItensCarrinho = document.querySelector("#total-itens-carrinho");
-const contadorCarrinho = document.querySelector("#contador-carrinho");
-const linkCarrinho = document.querySelector("#link-carrinho");
 const statusCarrinho = document.querySelector("#status-carrinho");
 const siteHeader = document.querySelector(".site-header");
 const menuToggle = document.querySelector("#menu-toggle");
-const linksMenu = [...document.querySelectorAll(".link-menu")];
-const CHAVE_CARRINHO = "gm-personalizados-carrinho";
-const CHAVE_CLIENTE = "gm-personalizados-cliente";
-const itensCarrinho = [];
+const linkCarrinho = document.querySelector("#link-carrinho");
 
 let produtoAtual = "";
 let dadosCliente = null;
 let modoCheckoutCarrinho = false;
 
+function informarStatus(mensagem) {
+    if (statusCarrinho) {
+        statusCarrinho.textContent = mensagem;
+    }
+}
+
 function fecharMenu() {
+    if (!siteHeader || !menuToggle) {
+        return;
+    }
+
     siteHeader.classList.remove("menu-aberto");
     menuToggle.setAttribute("aria-expanded", "false");
     menuToggle.setAttribute("aria-label", "Abrir menu");
 }
 
-menuToggle.addEventListener("click", () => {
-    const aberto = siteHeader.classList.toggle("menu-aberto");
-    menuToggle.setAttribute("aria-expanded", String(aberto));
-    menuToggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
-});
-
-linksMenu.forEach(link => {
-    link.addEventListener("click", fecharMenu);
-});
-
-document.addEventListener("keydown", evento => {
-    if (evento.key === "Escape") {
-        fecharMenu();
-    }
-});
-
-document.addEventListener("click", evento => {
-    if (!siteHeader.contains(evento.target)) {
-        fecharMenu();
-    }
-});
-
-if ("IntersectionObserver" in window) {
-    const observadorSecoes = new IntersectionObserver(entradas => {
-        const secaoAtiva = entradas
-            .filter(entrada => entrada.isIntersecting)
-            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (!secaoAtiva) {
-            return;
-        }
-
-        linksMenu.forEach(link => {
-            const ativo = link.getAttribute("href") === `#${secaoAtiva.target.id}`;
-            link.classList.toggle("ativo", ativo);
-
-            if (ativo) {
-                link.setAttribute("aria-current", "page");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-        });
-    }, {
-        rootMargin: "-30% 0px -55% 0px",
-        threshold: [0, 0.25, 0.5, 0.75, 1]
+if (siteHeader && menuToggle) {
+    menuToggle.addEventListener("click", () => {
+        const aberto = siteHeader.classList.toggle("menu-aberto");
+        menuToggle.setAttribute("aria-expanded", String(aberto));
+        menuToggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
     });
 
-    linksMenu.forEach(link => {
-        const secao = document.querySelector(link.getAttribute("href"));
-        if (secao) {
-            observadorSecoes.observe(secao);
+    document.querySelectorAll(".link-menu").forEach(link => {
+        link.addEventListener("click", fecharMenu);
+    });
+
+    document.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") {
+            fecharMenu();
+        }
+    });
+
+    document.addEventListener("click", evento => {
+        if (!siteHeader.contains(evento.target)) {
+            fecharMenu();
         }
     });
 }
-
-let quadroProgressoAgendado = false;
-
-function atualizarProgressoPagina() {
-    if (quadroProgressoAgendado) {
-        return;
-    }
-
-    quadroProgressoAgendado = true;
-    window.requestAnimationFrame(() => {
-        const alturaRolavel = document.documentElement.scrollHeight - window.innerHeight;
-        const progresso = alturaRolavel > 0 ? window.scrollY / alturaRolavel : 0;
-        siteHeader.style.setProperty("--scroll-progress", progresso.toFixed(3));
-        quadroProgressoAgendado = false;
-    });
-}
-
-window.addEventListener("scroll", atualizarProgressoPagina, { passive: true });
-window.addEventListener("resize", atualizarProgressoPagina);
-atualizarProgressoPagina();
 
 function carregarCarrinho() {
     try {
@@ -117,7 +75,8 @@ function carregarCarrinho() {
         if (Array.isArray(itensSalvos)) {
             itensSalvos.forEach(item => {
                 if (
-                    typeof item.produto === "string"
+                    item
+                    && typeof item.produto === "string"
                     && typeof item.tamanho === "string"
                     && Number.isInteger(item.quantidade)
                     && item.quantidade > 0
@@ -134,15 +93,20 @@ function carregarCarrinho() {
         ) {
             dadosCliente = clienteSalvo;
         }
-    } catch {
-        localStorage.removeItem(CHAVE_CARRINHO);
-        localStorage.removeItem(CHAVE_CLIENTE);
+    } catch (erro) {
+        console.error("Não foi possível carregar os dados salvos do carrinho.", erro);
+        informarStatus("Não foi possível carregar os dados salvos do carrinho.");
     }
 }
 
 function salvarCarrinho() {
-    localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itensCarrinho));
-    localStorage.setItem(CHAVE_CLIENTE, JSON.stringify(dadosCliente));
+    try {
+        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itensCarrinho));
+        localStorage.setItem(CHAVE_CLIENTE, JSON.stringify(dadosCliente));
+    } catch (erro) {
+        console.error("Não foi possível salvar o carrinho neste navegador.", erro);
+        informarStatus("Não foi possível salvar o carrinho neste navegador.");
+    }
 }
 
 function mostrarEtapaDados() {
@@ -156,7 +120,7 @@ function mostrarEtapaDados() {
     document.querySelector("#voltar-compra").hidden = modoCheckoutCarrinho;
     document.querySelector("#enviar-whatsapp").textContent = modoCheckoutCarrinho
         ? "Enviar pedido pelo WhatsApp"
-        : "Ir para o WhatsApp";
+        : "Finalizar pelo WhatsApp";
     nomeComprador.focus();
 }
 
@@ -168,16 +132,12 @@ function mostrarEtapaProduto() {
     document.querySelector("#adicionar-carrinho").hidden = false;
     document.querySelector("#voltar-compra").hidden = false;
     document.querySelector("#enviar-whatsapp").innerHTML =
-        'Ir para o WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
+        'Finalizar pelo WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>';
     tamanhoProduto.focus();
 }
 
 function validarProduto() {
-    if (!tamanhoProduto.reportValidity()) {
-        return false;
-    }
-
-    return quantidadeProduto.reportValidity();
+    return tamanhoProduto.reportValidity() && quantidadeProduto.reportValidity();
 }
 
 function obterDadosClienteOpcional() {
@@ -199,21 +159,14 @@ function validarDadosCliente() {
     const nome = nomeComprador.value.trim();
     const cep = cepComprador.value.replace(/\D/g, "");
 
-    nomeComprador.setCustomValidity(
-        nome.length < 2 ? "Informe seu nome para continuar." : ""
-    );
-
+    nomeComprador.setCustomValidity(nome.length < 2 ? "Informe seu nome para continuar." : "");
     if (!nomeComprador.checkValidity()) {
         nomeComprador.reportValidity();
         return null;
     }
 
-    cepComprador.setCustomValidity(
-        cep.length !== 8 ? "Digite um CEP válido com 8 números." : ""
-    );
-
+    cepComprador.setCustomValidity(cep.length !== 8 ? "Digite um CEP válido com 8 números." : "");
     if (!cepComprador.checkValidity()) {
-        cepComprador.setCustomValidity("Digite um CEP válido com 8 números.");
         cepComprador.reportValidity();
         return null;
     }
@@ -233,14 +186,37 @@ function obterItemAtual() {
     };
 }
 
-function renderizarCarrinho() {
-    itensCarrinhoElemento.replaceChildren();
-
+function atualizarContadorCarrinho() {
     const quantidadeTotal = itensCarrinho.reduce(
         (total, item) => total + item.quantidade,
         0
     );
 
+    document.querySelectorAll("#contador-carrinho").forEach(contador => {
+        contador.textContent = quantidadeTotal;
+    });
+
+    if (linkCarrinho) {
+        linkCarrinho.setAttribute(
+            "aria-label",
+            `Carrinho: ${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"}`
+        );
+    }
+
+    if (totalItensCarrinho) {
+        totalItensCarrinho.textContent =
+            `${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"}`;
+    }
+}
+
+function renderizarCarrinho() {
+    atualizarContadorCarrinho();
+
+    if (!itensCarrinhoElemento || !carrinhoVazio || !resumoCarrinho) {
+        return;
+    }
+
+    itensCarrinhoElemento.replaceChildren();
     itensCarrinho.forEach((item, indice) => {
         const linha = document.createElement("article");
         linha.className = "item-carrinho";
@@ -248,7 +224,6 @@ function renderizarCarrinho() {
         const detalhes = document.createElement("div");
         const nome = document.createElement("h3");
         nome.textContent = item.produto;
-
         const especificacoes = document.createElement("p");
         especificacoes.textContent =
             `Tamanho: ${item.tamanho} · Quantidade: ${item.quantidade}`;
@@ -262,7 +237,7 @@ function renderizarCarrinho() {
             itensCarrinho.splice(indice, 1);
             renderizarCarrinho();
             salvarCarrinho();
-            statusCarrinho.textContent = `${item.produto} removido do carrinho.`;
+            informarStatus(`${item.produto} removido do carrinho.`);
         });
 
         detalhes.append(nome, especificacoes);
@@ -272,13 +247,6 @@ function renderizarCarrinho() {
 
     carrinhoVazio.hidden = itensCarrinho.length > 0;
     resumoCarrinho.hidden = itensCarrinho.length === 0;
-    contadorCarrinho.textContent = quantidadeTotal;
-    linkCarrinho.setAttribute(
-        "aria-label",
-        `Carrinho: ${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"}`
-    );
-    totalItensCarrinho.textContent =
-        `${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"}`;
 }
 
 function criarMensagemWhatsApp(items, cliente) {
@@ -299,121 +267,163 @@ function criarMensagemWhatsApp(items, cliente) {
     return `https://wa.me/5511981599583?text=${encodeURIComponent(linhas.join("\n"))}`;
 }
 
-document.querySelectorAll(".botao-comprar").forEach(botao => {
-    botao.addEventListener("click", () => {
-        produtoAtual = botao.dataset.produto;
-        if (!produtoAtual) {
-            return;
-        }
-
-        modoCheckoutCarrinho = false;
-        formularioCompra.reset();
-        produtoSelecionado.textContent = produtoAtual;
-        nomeComprador.setCustomValidity("");
-        cepComprador.setCustomValidity("");
-        modalCompra.showModal();
-        mostrarEtapaProduto();
-    });
-});
-
-document.querySelector("#avancar-compra").addEventListener("click", () => {
-    if (validarProduto()) {
-        mostrarEtapaDados();
-    }
-});
-
-document.querySelector("#voltar-compra").addEventListener("click", mostrarEtapaProduto);
-
-document.querySelector("#adicionar-carrinho").addEventListener("click", () => {
-    const item = obterItemAtual();
-    const cliente = obterDadosClienteOpcional();
-    const itemExistente = itensCarrinho.find(
-        existente => existente.produto === item.produto
-            && existente.tamanho === item.tamanho
-    );
-
-    if (itemExistente) {
-        itemExistente.quantidade += item.quantidade;
-    } else {
-        itensCarrinho.push(item);
-    }
-
-    if (cliente) {
-        dadosCliente = cliente;
-    } else if (nomeComprador.value.trim() || cepComprador.value.trim()) {
-        dadosCliente = null;
-    }
-
-    renderizarCarrinho();
-    salvarCarrinho();
-    statusCarrinho.textContent = `Produto adicionado ao carrinho: ${item.produto}.`;
-    modalCompra.close();
-});
-
-document.querySelector("#enviar-whatsapp").addEventListener("click", () => {
-    const cliente = validarDadosCliente();
-    if (!cliente || (!modoCheckoutCarrinho && !validarProduto())) {
-        return;
-    }
-
-    const items = modoCheckoutCarrinho ? itensCarrinho : [obterItemAtual()];
-    dadosCliente = cliente;
-    salvarCarrinho();
-    window.location.assign(criarMensagemWhatsApp(items, cliente));
-});
-
-document.querySelector("#finalizar-carrinho").addEventListener("click", () => {
-    if (itensCarrinho.length === 0) {
-        return;
-    }
-
-    if (dadosCliente) {
-        window.location.assign(criarMensagemWhatsApp(itensCarrinho, dadosCliente));
-        return;
-    }
-
-    modoCheckoutCarrinho = true;
-    produtoAtual = "";
+function abrirCompra(produto) {
+    produtoAtual = produto;
+    modoCheckoutCarrinho = false;
     formularioCompra.reset();
+    produtoSelecionado.textContent = produtoAtual;
     nomeComprador.setCustomValidity("");
     cepComprador.setCustomValidity("");
     modalCompra.showModal();
-    mostrarEtapaDados();
-});
+    mostrarEtapaProduto();
+}
 
-document.querySelector("#limpar-carrinho").addEventListener("click", () => {
-    itensCarrinho.splice(0);
-    dadosCliente = null;
-    renderizarCarrinho();
-    salvarCarrinho();
-    statusCarrinho.textContent = "Carrinho limpo.";
-});
+if (modalCompra && formularioCompra) {
+    document.querySelectorAll(".botao-comprar").forEach(botao => {
+        botao.addEventListener("click", () => {
+            const produto = botao.dataset.produto;
+            if (produto) {
+                abrirCompra(produto);
+            }
+        });
+    });
 
-document.querySelector(".fechar-modal").addEventListener("click", () => {
-    modalCompra.close();
-});
+    document.querySelector("#avancar-compra").addEventListener("click", () => {
+        if (validarProduto()) {
+            mostrarEtapaDados();
+        }
+    });
 
-formularioCompra.addEventListener("submit", evento => {
-    evento.preventDefault();
-});
+    document.querySelector("#voltar-compra").addEventListener("click", mostrarEtapaProduto);
 
-modalCompra.addEventListener("click", evento => {
-    if (evento.target === modalCompra) {
+    document.querySelector("#adicionar-carrinho").addEventListener("click", () => {
+        const item = obterItemAtual();
+        const cliente = obterDadosClienteOpcional();
+        const itemExistente = itensCarrinho.find(
+            existente => existente.produto === item.produto
+                && existente.tamanho === item.tamanho
+        );
+
+        if (itemExistente) {
+            itemExistente.quantidade += item.quantidade;
+        } else {
+            itensCarrinho.push(item);
+        }
+
+        if (cliente) {
+            dadosCliente = cliente;
+        } else if (nomeComprador.value.trim() || cepComprador.value.trim()) {
+            dadosCliente = null;
+        }
+
+        renderizarCarrinho();
+        salvarCarrinho();
+        informarStatus(`Produto adicionado ao carrinho: ${item.produto}.`);
         modalCompra.close();
+    });
+
+    document.querySelector("#enviar-whatsapp").addEventListener("click", () => {
+        const cliente = validarDadosCliente();
+        if (!cliente || (!modoCheckoutCarrinho && !validarProduto())) {
+            return;
+        }
+
+        const items = modoCheckoutCarrinho ? itensCarrinho : [obterItemAtual()];
+        dadosCliente = cliente;
+        salvarCarrinho();
+        window.location.assign(criarMensagemWhatsApp(items, cliente));
+    });
+
+    const finalizarCarrinho = document.querySelector("#finalizar-carrinho");
+    if (finalizarCarrinho) {
+        finalizarCarrinho.addEventListener("click", () => {
+            if (itensCarrinho.length === 0) {
+                return;
+            }
+
+            if (dadosCliente) {
+                window.location.assign(criarMensagemWhatsApp(itensCarrinho, dadosCliente));
+                return;
+            }
+
+            modoCheckoutCarrinho = true;
+            produtoAtual = "";
+            formularioCompra.reset();
+            nomeComprador.setCustomValidity("");
+            cepComprador.setCustomValidity("");
+            modalCompra.showModal();
+            mostrarEtapaDados();
+        });
     }
-});
 
-nomeComprador.addEventListener("input", () => {
-    nomeComprador.setCustomValidity("");
-});
+    const limparCarrinho = document.querySelector("#limpar-carrinho");
+    if (limparCarrinho) {
+        limparCarrinho.addEventListener("click", () => {
+            itensCarrinho.splice(0);
+            dadosCliente = null;
+            renderizarCarrinho();
+            salvarCarrinho();
+            informarStatus("Carrinho limpo.");
+        });
+    }
 
-cepComprador.addEventListener("input", () => {
-    const numeros = cepComprador.value.replace(/\D/g, "").slice(0, 8);
-    cepComprador.value = numeros.length > 5
-        ? `${numeros.slice(0, 5)}-${numeros.slice(5)}`
-        : numeros;
-    cepComprador.setCustomValidity("");
-});
+    document.querySelector(".fechar-modal").addEventListener("click", () => {
+        modalCompra.close();
+    });
+
+    formularioCompra.addEventListener("submit", evento => evento.preventDefault());
+    modalCompra.addEventListener("click", evento => {
+        if (evento.target === modalCompra) {
+            modalCompra.close();
+        }
+    });
+
+    nomeComprador.addEventListener("input", () => nomeComprador.setCustomValidity(""));
+    cepComprador.addEventListener("input", () => {
+        const numeros = cepComprador.value.replace(/\D/g, "").slice(0, 8);
+        cepComprador.value = numeros.length > 5
+            ? `${numeros.slice(0, 5)}-${numeros.slice(5)}`
+            : numeros;
+        cepComprador.setCustomValidity("");
+    });
+}
 
 carregarCarrinho();
 renderizarCarrinho();
+
+function iniciarEfeitosVisuais() {
+    const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const elementosRevelar = document.querySelectorAll(".titulo-secao, .produto, .qualidades > div");
+
+    if (!reduzirMovimento && "IntersectionObserver" in window) {
+        const observadorRevelar = new IntersectionObserver(entradas => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add("visivel");
+                    observadorRevelar.unobserve(entrada.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        elementosRevelar.forEach((elemento, indice) => {
+            elemento.classList.add("revelar");
+            elemento.style.setProperty("--atraso-revelar", `${(indice % 4) * 65}ms`);
+            observadorRevelar.observe(elemento);
+        });
+    }
+
+    if (!reduzirMovimento && window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll(".produto").forEach(card => {
+            card.addEventListener("pointermove", evento => {
+                if (evento.pointerType !== "mouse") {
+                    return;
+                }
+                const limites = card.getBoundingClientRect();
+                card.style.setProperty("--pointer-x", `${evento.clientX - limites.left}px`);
+                card.style.setProperty("--pointer-y", `${evento.clientY - limites.top}px`);
+            });
+        });
+    }
+}
+
+iniciarEfeitosVisuais();

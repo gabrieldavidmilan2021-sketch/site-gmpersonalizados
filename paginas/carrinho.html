@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho | G&amp;M Personalizados</title>
+    <link rel="stylesheet" href="../css/style.css?v=site-20261130">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="site-header"><nav class="navbar" aria-label="Navegação principal">
+        <a href="../index.html" class="logo" aria-label="G&M Personalizados - início"><img src="../img/logo.png" alt="Logo G&M Personalizados"><span class="logo-texto"><strong>G&amp;M <span>PERSONALIZADOS</span></strong><small>Sua arte, sua identidade</small></span></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false"><span></span><span></span><span></span></button>
+        <ul class="menu" id="menu-principal"><li><a href="../index.html" class="link-menu">Início</a></li><li><a href="personalizadas.html" class="link-menu">Personalizadas</a></li><li><a href="roupas.html" class="link-menu">Roupas</a></li><li><a href="carrinho.html" class="link-menu link-carrinho ativo" id="link-carrinho" aria-current="page" aria-label="Carrinho: 0 itens"><span>Carrinho</span><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i><span class="contador-carrinho" id="contador-carrinho">0</span></a></li></ul>
+        <a class="nav-cta" href="https://wa.me/5511981599583" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Faça seu pedido</span></a>
+    </nav></header>
+    <main>
+        <section class="carrinho" aria-labelledby="titulo-carrinho">
+            <div class="titulo-secao"><span>SEU PEDIDO</span><h1 id="titulo-carrinho">Carrinho de compras</h1><p>Confira os produtos escolhidos antes de finalizar.</p></div>
+            <p class="carrinho-vazio" id="carrinho-vazio">Seu carrinho está vazio. <a href="personalizadas.html">Ver roupas personalizadas</a> ou <a href="roupas.html">ver roupas casuais</a>.</p>
+            <p class="status-carrinho" id="status-carrinho" role="status" aria-live="polite"></p>
+            <div class="itens-carrinho" id="itens-carrinho" aria-live="polite"></div>
+            <div class="resumo-carrinho" id="resumo-carrinho" hidden>
+                <p><strong id="total-itens-carrinho">0 itens</strong> no carrinho</p>
+                <div class="acoes-carrinho"><button class="botao-secundario" id="limpar-carrinho" type="button">Limpar carrinho</button><button class="botao-continuar botao-whatsapp" id="finalizar-carrinho" type="button">Finalizar compra <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button></div>
+            </div>
+        </section>
+    </main>
+    <footer><img src="../img/logo.png" alt="G&M Personalizados"><p>© 2026 G&amp;M Personalizados — Todos os direitos reservados.</p><p class="slogan">Sua arte, sua identidade!</p></footer>
+    <dialog class="modal-compra" id="modal-compra" aria-labelledby="titulo-modal-compra"><form class="formulario-compra" id="formulario-compra">
+        <button class="fechar-modal" type="button" aria-label="Fechar formulário">&times;</button><span class="modal-etiqueta" id="etiqueta-etapa">DADOS DO PEDIDO</span><h2 id="titulo-modal-compra">Dados para finalizar o pedido</h2>
+        <section class="etapa-compra" id="etapa-produto" hidden><p class="produto-selecionado">Produto escolhido: <strong id="produto-selecionado"></strong></p><div class="opcoes-produto"><label for="tamanho-produto">Tamanho</label><select id="tamanho-produto" name="tamanho" required><option value="" selected disabled>Selecione o tamanho</option><option value="P">P</option><option value="M">M</option><option value="G">G</option><option value="GG">GG</option></select><label for="quantidade-produto">Quantidade</label><input id="quantidade-produto" name="quantidade" type="number" min="1" max="99" value="1" required></div><button class="botao-continuar" id="avancar-compra" type="button">Continuar</button></section>
+        <section class="etapa-compra" id="etapa-dados"><p class="modal-descricao">Informe seu nome e CEP para enviar os produtos do carrinho pelo WhatsApp.</p><label for="nome-comprador">Seu nome</label><input id="nome-comprador" name="nome" type="text" autocomplete="name" minlength="2" maxlength="100"><label for="cep-comprador">CEP</label><input id="cep-comprador" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" title="Digite um CEP com 8 números." maxlength="9"><label for="referencia-comprador">Complemento ou referência (opcional)</label><input id="referencia-comprador" name="referencia" type="text" autocomplete="address-line2" maxlength="100"><div class="acoes-compra"><button class="botao-secundario" id="voltar-compra" type="button" hidden>Voltar</button><button class="botao-continuar" id="adicionar-carrinho" type="button" hidden>Adicionar ao carrinho</button><button class="botao-continuar botao-whatsapp" id="enviar-whatsapp" type="button">Enviar pedido pelo WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button></div></section>
+    </form></dialog>
+    <a href="https://wa.me/5511981599583" class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+    <script src="../js/script.js?v=site-20261130"></script>
+</body>
+</html>
