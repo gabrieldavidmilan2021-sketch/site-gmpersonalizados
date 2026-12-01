@@ -1607,15 +1607,36 @@ footer {
 @media (max-width: 760px) {
 
     .banner {
-        --altura-cabecalho: 72px;
-        height: clamp(250px, 42vh, 380px);
-        height: clamp(250px, 42svh, 380px);
+        height: auto;
+        min-height: 0;
+    }
+
+    .banner-arte {
+        display: flex;
+        height: auto;
+        flex-direction: column;
+    }
+
+    .banner-arte::before,
+    .banner-arte::after {
+        display: none;
     }
 
     .banner-imagem {
-        object-fit: cover;
+        position: relative;
+        inset: auto;
+        display: block;
+        width: 100%;
+        height: auto;
         -webkit-mask-image: none;
         mask-image: none;
+    }
+
+    .banner-conteudo {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        background: #080808;
     }
 }
 
@@ -1977,20 +1998,7 @@ footer {
     }
 }
 
-@media (max-width: 760px) {
-
-    .banner {
-        height: min(68svh, 650px);
-        min-height: 490px;
-    }
-}
-
 @media (max-width: 520px) {
-
-    .banner {
-        height: 66svh;
-        min-height: 465px;
-    }
 
     .banner-conteudo {
         gap: 14px;
