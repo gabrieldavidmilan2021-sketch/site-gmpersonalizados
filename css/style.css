@@ -1612,9 +1612,8 @@ footer {
     }
 
     .banner-arte {
-        display: flex;
+        display: block;
         height: auto;
-        flex-direction: column;
     }
 
     .banner-arte::before,
@@ -1633,10 +1632,13 @@ footer {
     }
 
     .banner-conteudo {
-        position: relative;
-        inset: auto;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        background: #080808;
+        justify-content: center;
+        gap: clamp(8px, 2vw, 14px);
+        padding: 12px;
+        background: transparent;
     }
 }
 
@@ -2001,8 +2003,8 @@ footer {
 @media (max-width: 520px) {
 
     .banner-conteudo {
-        gap: 14px;
-        padding: 22px 16px;
+        gap: 8px;
+        padding: 10px 12px;
     }
 
     .banner-etiqueta {
@@ -2012,7 +2014,7 @@ footer {
     }
 
     .banner-conteudo h1 {
-        font-size: clamp(2.35rem, 11vw, 3.6rem);
+        font-size: clamp(1.8rem, 8.5vw, 3rem);
     }
 
     .banner-conteudo > p {
