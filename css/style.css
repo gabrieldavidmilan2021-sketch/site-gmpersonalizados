@@ -380,8 +380,9 @@ header::after {
 }
 
 .imagem-produto {
-    min-height: 140px;
-    height: clamp(140px, 20vw, 170px);
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1414 / 2000;
     position: relative;
     flex-direction: column;
     gap: 10px;
@@ -409,7 +410,7 @@ header::after {
     display: block;
     min-height: 0;
     height: auto;
-    aspect-ratio: auto;
+    aspect-ratio: 1414 / 2000;
     overflow: visible;
     background: transparent;
 }
@@ -486,7 +487,7 @@ header::after {
 .imagem-estampa {
     position: relative;
     display: flex;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1414 / 2000;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -506,7 +507,7 @@ header::after {
 
 .imagem-estampa.imagem-com-foto {
     display: block;
-    aspect-ratio: auto;
+    aspect-ratio: 1414 / 2000;
     overflow: visible;
     background: transparent;
 }
@@ -666,6 +667,60 @@ header::after {
     display: none;
 }
 
+.galeria-modal[hidden] {
+    display: none;
+}
+
+.galeria-modal:not([hidden]) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.galeria-modal img {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    width: 100%;
+    height: clamp(170px, 30vh, 280px);
+    aspect-ratio: 1414 / 2000;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: #0c0e11;
+    object-fit: contain;
+}
+
+.controle-galeria {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid rgba(244, 180, 0, 0.4);
+    border-radius: 50%;
+    background: #222222;
+    color: #ffd45b;
+    cursor: pointer;
+}
+
+.controle-galeria:hover {
+    background: #f4b400;
+    color: #080808;
+}
+
+.controle-galeria[hidden] {
+    display: none;
+}
+
+.contador-fotos {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: #aaaaaa;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
 .formulario-compra label,
 .opcoes-produto label {
     margin-top: 4px;
@@ -704,6 +759,13 @@ header::after {
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 10px 12px;
+}
+
+.pagina-roupas .opcoes-produto {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
 }
 
 .opcoes-produto label {
@@ -1150,6 +1212,38 @@ body {
     margin-top: 4px;
 }
 
+.redes-banner {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.redes-banner a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(8, 8, 8, 0.45);
+    color: #ffffff;
+    font-size: 1.35rem;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.redes-banner a:hover {
+    transform: translateY(-2px);
+    border-color: #f4b400;
+    background: #f4b400;
+    color: #080808;
+}
+
+.redes-banner a:focus-visible {
+    outline: 3px solid #f4b400;
+    outline-offset: 3px;
+}
+
 .botao-orcamento {
     min-height: 56px;
     border-radius: 999px;
@@ -1343,7 +1437,7 @@ body {
     position: relative;
     display: grid;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1414 / 2000;
     min-height: 0;
     height: auto;
     margin-bottom: 18px;
@@ -1384,6 +1478,41 @@ body {
     line-height: 1.55;
 }
 
+.produto .preco-produto {
+    flex-grow: 0;
+    margin: 0 0 14px;
+    color: #f4b400;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.produto-roupa-ativo {
+    cursor: pointer;
+}
+
+.produto-roupa-ativo:focus-visible {
+    outline: 3px solid #f4b400;
+    outline-offset: 3px;
+}
+
+.produto-desativado {
+    cursor: not-allowed;
+    opacity: 0.58;
+}
+
+.produto-desativado:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.produto-desativado .botao-comprar:disabled {
+    background: #353535;
+    box-shadow: none;
+    color: #aaaaaa;
+    cursor: not-allowed;
+}
+
 .produto .botao-comprar {
     min-height: 46px;
     border-radius: 12px;
@@ -1392,7 +1521,7 @@ body {
 .imagem-produto:not(.imagem-com-foto) {
     min-height: 0;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1414 / 2000;
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 14px;
 }
@@ -1400,7 +1529,7 @@ body {
 .imagem-estampa.imagem-com-foto {
     display: grid;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1414 / 2000;
     place-items: center;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.07);
@@ -1792,7 +1921,8 @@ footer {
 
     .imagem-produto {
         min-height: 0;
-        height: clamp(82px, 27vw, 120px);
+        height: auto;
+        aspect-ratio: 1414 / 2000;
         gap: 6px;
         margin-bottom: 12px;
         border-radius: 6px;
@@ -1877,7 +2007,7 @@ footer {
     }
 
     .imagem-estampa {
-        aspect-ratio: 1 / 1;
+        aspect-ratio: 1414 / 2000;
         gap: 6px;
     }
 
@@ -1903,10 +2033,11 @@ footer {
 
     .redes {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .redes a {
+        min-width: 0;
         padding: 12px 14px;
     }
 
@@ -2167,7 +2298,7 @@ footer {
 
 .imagem-produto:not(.imagem-com-foto) {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1414 / 2000;
 }
 
 @media (max-width: 900px) {
@@ -2210,7 +2341,7 @@ footer {
     .produto .imagem-produto:not(.imagem-com-foto) {
         height: auto;
         margin-bottom: 12px;
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 1414 / 2000;
     }
 
     .produto h3 {
@@ -2268,7 +2399,7 @@ footer {
     }
 
     .produto .imagem-produto:not(.imagem-com-foto) {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 1414 / 2000;
     }
 }
 

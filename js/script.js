@@ -14,6 +14,12 @@ const referenciaComprador = document.querySelector("#referencia-comprador");
 const produtoSelecionado = document.querySelector("#produto-selecionado");
 const tamanhoProduto = document.querySelector("#tamanho-produto");
 const quantidadeProduto = document.querySelector("#quantidade-produto");
+const corProduto = document.querySelector("#cor-produto");
+const galeriaModal = document.querySelector("#galeria-modal");
+const fotoModal = document.querySelector("#foto-modal");
+const fotoAnterior = document.querySelector("#foto-anterior");
+const proximaFoto = document.querySelector("#proxima-foto");
+const contadorFotos = document.querySelector("#contador-fotos");
 const itensCarrinhoElemento = document.querySelector("#itens-carrinho");
 const carrinhoVazio = document.querySelector("#carrinho-vazio");
 const resumoCarrinho = document.querySelector("#resumo-carrinho");
@@ -24,6 +30,8 @@ const menuToggle = document.querySelector("#menu-toggle");
 const linkCarrinho = document.querySelector("#link-carrinho");
 
 let produtoAtual = "";
+let fotosProdutoAtual = [];
+let indiceFotoAtual = 0;
 let dadosCliente = null;
 let modoCheckoutCarrinho = false;
 
@@ -80,6 +88,7 @@ function carregarCarrinho() {
                     && typeof item.tamanho === "string"
                     && Number.isInteger(item.quantidade)
                     && item.quantidade > 0
+                    && (item.cor === undefined || typeof item.cor === "string")
                 ) {
                     itensCarrinho.push(item);
                 }
@@ -137,7 +146,9 @@ function mostrarEtapaProduto() {
 }
 
 function validarProduto() {
-    return tamanhoProduto.reportValidity() && quantidadeProduto.reportValidity();
+    return tamanhoProduto.reportValidity()
+        && quantidadeProduto.reportValidity()
+        && (!corProduto || corProduto.reportValidity());
 }
 
 function obterDadosClienteOpcional() {
@@ -182,8 +193,104 @@ function obterItemAtual() {
     return {
         produto: produtoAtual,
         tamanho: tamanhoProduto.value,
-        quantidade: Number(quantidadeProduto.value)
+        quantidade: Number(quantidadeProduto.value),
+        cor: corProduto ? corProduto.value : ""
     };
+}
+
+function mostrarFotoAtual() {
+    if (!fotoModal || fotosProdutoAtual.length === 0) {
+        return;
+    }
+
+    fotoModal.src = fotosProdutoAtual[indiceFotoAtual];
+    fotoModal.alt = `${produtoAtual} - foto ${indiceFotoAtual + 1}`;
+
+    const temMaisDeUmaFoto = fotosProdutoAtual.length > 1;
+    if (fotoAnterior) {
+        fotoAnterior.hidden = !temMaisDeUmaFoto;
+    }
+    if (proximaFoto) {
+        proximaFoto.hidden = !temMaisDeUmaFoto;
+    }
+    if (contadorFotos) {
+        contadorFotos.hidden = !temMaisDeUmaFoto;
+        contadorFotos.textContent = `Foto ${indiceFotoAtual + 1} de ${fotosProdutoAtual.length}`;
+    }
+}
+
+function prepararGaleria(card) {
+    if (!galeriaModal || !fotoModal) {
+        return;
+    }
+
+    fotosProdutoAtual = [];
+    indiceFotoAtual = 0;
+
+    const nomeFotoPrincipal = card && card.dataset.fotoPrincipal
+        ? card.dataset.fotoPrincipal.trim()
+        : "";
+    const imagemPrincipal = card
+        ? card.querySelector(".imagem-produto img")
+        : null;
+    const fotoPrincipal = nomeFotoPrincipal
+        ? new URL(`../img/${nomeFotoPrincipal}`, document.baseURI).href
+        : imagemPrincipal
+            ? imagemPrincipal.src
+            : "";
+
+    if (fotoPrincipal) {
+        fotosProdutoAtual.push(fotoPrincipal);
+    }
+
+    const nomeFotoSecundaria = card && card.dataset.fotoSecundaria
+        ? card.dataset.fotoSecundaria.trim()
+        : "";
+    if (nomeFotoSecundaria) {
+        fotosProdutoAtual.push(
+            new URL(`../img/${nomeFotoSecundaria}`, document.baseURI).href
+        );
+    }
+
+    galeriaModal.hidden = fotosProdutoAtual.length === 0;
+    if (fotosProdutoAtual.length === 0) {
+        if (fotoAnterior) {
+            fotoAnterior.hidden = true;
+        }
+        if (proximaFoto) {
+            proximaFoto.hidden = true;
+        }
+        if (contadorFotos) {
+            contadorFotos.hidden = true;
+        }
+        return;
+    }
+
+    mostrarFotoAtual();
+}
+
+function prepararImagensDosCards() {
+    document.querySelectorAll(".produto[data-foto-principal]").forEach(card => {
+        const nomeFoto = card.dataset.fotoPrincipal.trim();
+        if (!nomeFoto) {
+            return;
+        }
+
+        const areaImagem = card.querySelector(".imagem-produto");
+        if (!areaImagem) {
+            return;
+        }
+
+        let imagem = areaImagem.querySelector("img");
+        if (!imagem) {
+            imagem = document.createElement("img");
+            areaImagem.append(imagem);
+        }
+
+        imagem.src = new URL(`../img/${nomeFoto}`, document.baseURI).href;
+        const titulo = card.querySelector("h3");
+        imagem.alt = titulo ? titulo.textContent : "";
+    });
 }
 
 function atualizarContadorCarrinho() {
@@ -225,8 +332,11 @@ function renderizarCarrinho() {
         const nome = document.createElement("h3");
         nome.textContent = item.produto;
         const especificacoes = document.createElement("p");
-        especificacoes.textContent =
-            `Tamanho: ${item.tamanho} · Quantidade: ${item.quantidade}`;
+        especificacoes.textContent = [
+            `Tamanho: ${item.tamanho}`,
+            item.cor ? `Cor: ${item.cor}` : "",
+            `Quantidade: ${item.quantidade}`
+        ].filter(Boolean).join(" · ");
 
         const remover = document.createElement("button");
         remover.className = "remover-item";
@@ -253,7 +363,9 @@ function criarMensagemWhatsApp(items, cliente) {
     const linhas = [
         "Olá! Quero fazer este pedido:",
         ...items.map(item =>
-            `- ${item.produto} | Tamanho: ${item.tamanho} | Quantidade: ${item.quantidade}`
+            `- ${item.produto} | Tamanho: ${item.tamanho}`
+                + (item.cor ? ` | Cor: ${item.cor}` : "")
+                + ` | Quantidade: ${item.quantidade}`
         ),
         "",
         `Nome: ${cliente.nome}`,
@@ -267,13 +379,14 @@ function criarMensagemWhatsApp(items, cliente) {
     return `https://wa.me/5511981599583?text=${encodeURIComponent(linhas.join("\n"))}`;
 }
 
-function abrirCompra(produto) {
+function abrirCompra(produto, card) {
     produtoAtual = produto;
     modoCheckoutCarrinho = false;
     formularioCompra.reset();
     produtoSelecionado.textContent = produtoAtual;
     nomeComprador.setCustomValidity("");
     cepComprador.setCustomValidity("");
+    prepararGaleria(card);
     modalCompra.showModal();
     mostrarEtapaProduto();
 }
@@ -283,10 +396,51 @@ if (modalCompra && formularioCompra) {
         botao.addEventListener("click", () => {
             const produto = botao.dataset.produto;
             if (produto) {
-                abrirCompra(produto);
+                abrirCompra(produto, botao.closest(".produto"));
             }
         });
     });
+
+    document.querySelectorAll(".produto-roupa-ativo").forEach(card => {
+        const abrirDetalhes = () => {
+            if (card.dataset.produto) {
+                abrirCompra(card.dataset.produto, card);
+            }
+        };
+
+        card.addEventListener("click", evento => {
+            if (!evento.target.closest("button, a, input, select")) {
+                abrirDetalhes();
+            }
+        });
+
+        card.addEventListener("keydown", evento => {
+            if (evento.target === card && (evento.key === "Enter" || evento.key === " ")) {
+                evento.preventDefault();
+                abrirDetalhes();
+            }
+        });
+    });
+
+    if (fotoAnterior) {
+        fotoAnterior.addEventListener("click", () => {
+            if (fotosProdutoAtual.length < 2) {
+                return;
+            }
+            indiceFotoAtual = (indiceFotoAtual - 1 + fotosProdutoAtual.length)
+                % fotosProdutoAtual.length;
+            mostrarFotoAtual();
+        });
+    }
+    if (proximaFoto) {
+        proximaFoto.addEventListener("click", () => {
+            if (fotosProdutoAtual.length < 2) {
+                return;
+            }
+            indiceFotoAtual = (indiceFotoAtual + 1) % fotosProdutoAtual.length;
+            mostrarFotoAtual();
+        });
+    }
 
     document.querySelector("#avancar-compra").addEventListener("click", () => {
         if (validarProduto()) {
@@ -302,6 +456,7 @@ if (modalCompra && formularioCompra) {
         const itemExistente = itensCarrinho.find(
             existente => existente.produto === item.produto
                 && existente.tamanho === item.tamanho
+                && (existente.cor || "") === item.cor
         );
 
         if (itemExistente) {
@@ -390,6 +545,7 @@ if (modalCompra && formularioCompra) {
 
 carregarCarrinho();
 renderizarCarrinho();
+prepararImagensDosCards();
 
 function iniciarEfeitosVisuais() {
     const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
