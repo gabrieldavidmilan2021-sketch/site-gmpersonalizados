@@ -577,7 +577,21 @@ function iniciarEfeitosVisuais() {
                 const limites = card.getBoundingClientRect();
                 card.style.setProperty("--pointer-x", `${evento.clientX - limites.left}px`);
                 card.style.setProperty("--pointer-y", `${evento.clientY - limites.top}px`);
+
+                if (card.classList.contains("produto-destaque")) {
+                    const posicaoX = (evento.clientX - limites.left) / limites.width - 0.5;
+                    const posicaoY = (evento.clientY - limites.top) / limites.height - 0.5;
+                    card.style.setProperty("--tilt-x", `${(-posicaoY * 7).toFixed(2)}deg`);
+                    card.style.setProperty("--tilt-y", `${(posicaoX * 7).toFixed(2)}deg`);
+                }
             });
+
+            if (card.classList.contains("produto-destaque")) {
+                card.addEventListener("pointerleave", () => {
+                    card.style.setProperty("--tilt-x", "0deg");
+                    card.style.setProperty("--tilt-y", "0deg");
+                });
+            }
         });
     }
 }
