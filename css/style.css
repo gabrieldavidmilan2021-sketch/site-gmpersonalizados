@@ -657,6 +657,12 @@ header::after {
     line-height: 1.5;
 }
 
+.preco-selecionado {
+    color: #f4b400;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
 .etapa-compra:not([hidden]) {
     display: flex;
     flex-direction: column;
@@ -755,26 +761,18 @@ header::after {
 }
 
 .opcoes-produto {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 10px 12px;
-}
-
-.pagina-roupas .opcoes-produto {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
 }
 
-.opcoes-produto label {
-    margin: 0;
+.pagina-roupas .opcoes-produto {
+    gap: 8px;
 }
 
-.opcoes-produto select,
-.opcoes-produto input {
-    grid-row: 2;
+.opcoes-produto label {
+    margin: 0;
 }
 
 .acoes-compra {
@@ -823,7 +821,7 @@ header::after {
 
 .botao-comprar:disabled,
 .botao-continuar:disabled {
-    cursor: wait;
+    cursor: not-allowed;
     opacity: 0.7;
     transform: none;
 }
@@ -861,13 +859,62 @@ header::after {
 
 .item-carrinho {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 104px minmax(0, 1fr) auto;
     align-items: center;
     gap: 16px;
     padding: 18px;
     border: 1px solid #333333;
     border-radius: 8px;
     background: #171717;
+}
+
+.foto-item-carrinho {
+    width: 104px;
+    height: 128px;
+    border-radius: 10px;
+    background: #0c0e11;
+    object-fit: contain;
+}
+
+.foto-item-carrinho[hidden] {
+    display: none;
+}
+
+.edicao-item-carrinho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.edicao-item-carrinho label {
+    display: grid;
+    gap: 5px;
+    color: #b7b9be;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.edicao-item-carrinho select,
+.edicao-item-carrinho input {
+    min-width: 90px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #444a54;
+    border-radius: 8px;
+    background: #0d0f12;
+    color: #fff;
+    font: inherit;
+}
+
+.edicao-item-carrinho input {
+    width: 90px;
+}
+
+.preco-item-carrinho,
+.valor-total {
+    color: #f4b400 !important;
+    font-weight: 800;
 }
 
 .item-carrinho h3 {
@@ -1963,9 +2010,14 @@ footer {
     }
 
     .item-carrinho {
-        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-columns: 64px minmax(0, 1fr) auto;
         gap: 10px;
         padding: 14px;
+    }
+
+    .foto-item-carrinho {
+        width: 64px;
+        height: 88px;
     }
 
     .item-carrinho p {
@@ -1973,7 +2025,7 @@ footer {
     }
 
     .item-carrinho .remover-item {
-        grid-column: 2;
+        grid-column: 3;
         grid-row: 1;
     }
 

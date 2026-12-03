@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Roupas personalizadas | G&amp;M Personalizados</title>
-    <link rel="stylesheet" href="../css/style.css?v=site-20261201-produtos">
+    <link rel="stylesheet" href="../css/style.css?v=site-20261202-carrinho">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -20,41 +20,348 @@
         </section>
         <section class="catalogo" id="pecas-personalizadas">
             <div class="titulo-secao"><h2>Peças para personalizar</h2><p>Adicione ao carrinho e informe os detalhes da personalização pelo WhatsApp.</p></div>
+            <!-- DADOS DOS PRODUTOS: nos cards com campos data-foto-principal, coloque o caminho da foto 1; para a foto 2, preencha data-foto-secundaria e data-preco-secundario. Exemplo: data-foto-principal="../img/personalizados/frente.jpg" data-foto-secundaria="../img/personalizados/costas.jpg" data-preco-secundario="75,00" data-descricao="Descrição do produto". Os caminhos partem desta página. -->
             <div class="produtos">
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/2.png" alt="Camiseta personalizada"></div><h3>Camiseta personalizada</h3><p class="preco-produto">Preço: R$ 65,00</p><button class="botao-comprar" type="button" data-produto="Camiseta personalizada">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/1.png" alt="Blusa personalizada"></div><h3>Blusa personalizada</h3><p class="preco-produto">Preço: R$85,00</p><button class="botao-comprar" type="button" data-produto="Blusa personalizada">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-person-dress" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/3.png" alt="Cropped personalizado"></div><h3>Cropped personalizado</h3><p class="preco-produto">Preço: R$55,00</p><button class="botao-comprar" type="button" data-produto="Cropped personalizado">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-person-running" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/4.png" alt="Regata personalizada"></div><h3>Regata personalizada</h3><p class="preco-produto">Preço: R$ 55,00</p><button class="botao-comprar" type="button" data-produto="Regata personalizada">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/5.png" alt="Moletom personalizado"></div><h3>Moletom personalizado</h3><p class="preco-produto">Preço: R$ 75,00</p><button class="botao-comprar" type="button" data-produto="Moletom personalizado">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-shirt" aria-hidden="true"></i><span>Espaço para foto</span><!-- Coloque a foto aqui: <img src="../img/uniforme-personalizado.jpg" alt="Uniforme personalizado"> --></div><h3>Uniforme personalizado</h3><p class="preco-produto">Preço: R$ __,__</p><button class="botao-comprar" type="button" data-produto="Uniforme personalizado">Comprar</button></article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/personalizados/1branco.png" alt="Camiseta personalizada">
+                    </div>
+                    <h3>Camiseta personalizada</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Camiseta personalizada">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/personalizados/2branco.png" alt="Blusa personalizada">
+                    </div>
+                    <h3>Blusa personalizada</h3>
+                    <p class="preco-produto">Preço: R$ 85,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Blusa personalizada">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-person-dress" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/personalizados/3branco.png" alt="Cropped personalizado">
+                    </div>
+                    <h3>Cropped personalizado</h3>
+                    <p class="preco-produto">Preço: R$ 55,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Cropped personalizado">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-person-running" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/personalizados/4branco.png" alt="Regata personalizada">
+                    </div>
+                    <h3>Regata personalizada</h3>
+                    <p class="preco-produto">Preço: R$ 55,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Regata personalizada">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/personalizados/5branco.png" alt="Moletom personalizado">
+                    </div>
+                    <h3>Moletom personalizado</h3>
+                    <p class="preco-produto">Preço: R$ 75,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Moletom personalizado">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/personalizados/6branco.png" alt="Uniforme personalizado">
+                    </div>
+                    <h3>Uniforme personalizado</h3>
+                    <p class="preco-produto">Preço: R$ __,__</p>
+                    <button class="botao-comprar" type="button" data-produto="Uniforme personalizado">Comprar</button>
+                </article>
+
+                <!-- Para cada modelo novo, troque os caminhos vazios pelas fotos existentes na pasta img/personalizados. -->
+                <article
+                    class="produto"
+                    data-foto-principal=""
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Foto principal: preencha data-foto-principal</span>
+                    </div>
+                    <template class="foto-secundaria-produto">
+                        <img src="" alt="Modelo personalizado 7 - segunda foto">
+                    </template>
+                    <h3>Modelo personalizado 7</h3>
+                    <p class="preco-produto">Preço: R$ __,__</p>
+                    <button class="botao-comprar" type="button" data-produto="Modelo personalizado 7">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-principal=""
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Foto principal: preencha data-foto-principal</span>
+                    </div>
+                    <template class="foto-secundaria-produto">
+                        <img src="" alt="Modelo personalizado 8 - segunda foto">
+                    </template>
+                    <h3>Modelo personalizado 8</h3>
+                    <p class="preco-produto">Preço: R$ __,__</p>
+                    <button class="botao-comprar" type="button" data-produto="Modelo personalizado 8">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-principal=""
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Foto principal: preencha data-foto-principal</span>
+                    </div>
+                    <template class="foto-secundaria-produto">
+                        <img src="" alt="Modelo personalizado 9 - segunda foto">
+                    </template>
+                    <h3>Modelo personalizado 9</h3>
+                    <p class="preco-produto">Preço: R$ __,__</p>
+                    <button class="botao-comprar" type="button" data-produto="Modelo personalizado 9">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-principal=""
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-shirt" aria-hidden="true"></i>
+                        <span>Foto principal: preencha data-foto-principal</span>
+                    </div>
+                    <template class="foto-secundaria-produto">
+                        <img src="" alt="Modelo personalizado 10 - segunda foto">
+                    </template>
+                    <h3>Modelo personalizado 10</h3>
+                    <p class="preco-produto">Preço: R$ __,__</p>
+                    <button class="botao-comprar" type="button" data-produto="Modelo personalizado 10">Comprar</button>
+                </article>
             </div>
         </section>
         <section class="catalogo" id="estampas-prontas">
             <div class="titulo-secao"><h2>Estampas prontas</h2><p>Selecione uma estampa à pronta entrega para montar o seu pedido.</p></div>
             <div class="produtos">
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><img src="/img/opcao1.jpg" alt="Estampa pronta 1"></div><h3>Estampa pronta 1</h3><p class="preco-produto">Preço: R$ 65,00</p><button class="botao-comprar" type="button" data-produto="Estampa pronta 1">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/opcao2.png" alt="Estampa pronta 2"></div><h3>Estampa pronta 2</h3><p class="preco-produto">Preço: R$ 65,00</p><button class="botao-comprar" type="button" data-produto="Estampa pronta 2">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/opcao3.png" alt="Estampa pronta 3"></div><h3>Estampa pronta 3</h3><p class="preco-produto">Preço: R$ 65,00</p><button class="botao-comprar" type="button" data-produto="Estampa pronta 3">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/opcao4.png" alt="Estampa pronta 4"></div><h3>Estampa pronta 4</h3><p class="preco-produto">Preço: R$ 65,00</p><button class="botao-comprar" type="button" data-produto="Estampa pronta 4">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/opcao5.png" alt="Estampa pronta 5"></div><h3>Estampa pronta 5</h3><p class="preco-produto">Preço: R$ 65,00</p><button class="botao-comprar" type="button" data-produto="Estampa pronta 5">Comprar</button></article>
-                <article class="produto"><div class="imagem-produto"><i class="fa-solid fa-image" aria-hidden="true"></i><span>Espaço para foto</span><img src="../img/opcao6.png" alt="Estampa pronta 6"></div><h3>Estampa pronta 6</h3><p class="preco-produto">Preço: R$65,00</p><button class="botao-comprar" type="button" data-produto="Estampa pronta 6">Comprar</button></article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/estampa_pronta/opcao1.jpg" alt="Estampa pronta 1">
+                    </div>
+                    <h3>Estampa pronta 1</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta 1">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/estampa_pronta/opcao2.png" alt="Estampa pronta 2">
+                    </div>
+                    <h3>Estampa pronta 2</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta 2">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/estampa_pronta/opcao3.png" alt="Estampa pronta 3">
+                    </div>
+                    <h3>Estampa pronta 3</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta 3">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/estampa_pronta/opcao4.png" alt="Estampa pronta 4">
+                    </div>
+                    <h3>Estampa pronta 4</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta 4">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/estampa_pronta/opcao5.png" alt="Estampa pronta 5">
+                    </div>
+                    <h3>Estampa pronta 5</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta 5">Comprar</button>
+                </article>
+                <article
+                    class="produto"
+                    data-foto-secundaria=""
+                    data-descricao=""
+                    data-preco-secundario=""
+                >
+                    <div class="imagem-produto">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <span>Espaço para foto</span>
+                        <img src="../img/estampa_pronta/opcao6.png" alt="Estampa pronta 6">
+                    </div>
+                    <h3>Estampa pronta 6</h3>
+                    <p class="preco-produto">Preço: R$ 65,00</p>
+                    <button class="botao-comprar" type="button" data-produto="Estampa pronta 6">Comprar</button>
+                </article>
             </div>
         </section>
     </main>
     <footer><img src="../img/logo.png" alt="G&M Personalizados"><p>© 2026 G&amp;M Personalizados — Todos os direitos reservados.</p></footer>
-    <dialog class="modal-compra" id="modal-compra" aria-labelledby="titulo-modal-compra"><form class="formulario-compra" id="formulario-compra">
-        <button class="fechar-modal" type="button" aria-label="Fechar formulário">&times;</button><span class="modal-etiqueta" id="etiqueta-etapa">ESCOLHA SUA PEÇA</span><h2 id="titulo-modal-compra">Monte seu pedido</h2>
-        <section class="etapa-compra" id="etapa-produto"><p class="produto-selecionado">Produto escolhido: <strong id="produto-selecionado"></strong></p>
-            <div class="opcoes-produto"><label for="tamanho-produto">Tamanho</label><select id="tamanho-produto" name="tamanho" required><option value="" selected disabled>Selecione o tamanho</option><option value="P">P</option><option value="M">M</option><option value="G">G</option><option value="GG">GG</option></select><label for="quantidade-produto">Quantidade</label><input id="quantidade-produto" name="quantidade" type="number" min="1" max="99" value="1" required></div>
-            <button class="botao-continuar" id="avancar-compra" type="button">Continuar</button>
-        </section>
-        <section class="etapa-compra" id="etapa-dados" hidden><p class="modal-descricao">Preencha seu nome e CEP para enviar o pedido pelo WhatsApp. Para adicionar ao carrinho, os dados são opcionais.</p>
-            <label for="nome-comprador">Seu nome</label><input id="nome-comprador" name="nome" type="text" autocomplete="name" minlength="2" maxlength="100"><label for="cep-comprador">CEP</label><input id="cep-comprador" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" title="Digite um CEP com 8 números." maxlength="9"><label for="referencia-comprador">Complemento ou referência (opcional)</label><input id="referencia-comprador" name="referencia" type="text" autocomplete="address-line2" maxlength="100">
-            <div class="acoes-compra"><button class="botao-secundario" id="voltar-compra" type="button">Voltar</button><button class="botao-continuar" id="adicionar-carrinho" type="button"><i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Adicionar ao carrinho</button><button class="botao-continuar botao-whatsapp" id="enviar-whatsapp" type="button">Finalizar pelo WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button></div>
-        </section>
-    </form></dialog>
+    <dialog class="modal-compra" id="modal-compra" aria-labelledby="titulo-modal-compra">
+        <form class="formulario-compra" id="formulario-compra">
+            <button class="fechar-modal" type="button" aria-label="Fechar formulário">&times;</button>
+            <span class="modal-etiqueta" id="etiqueta-etapa">ESCOLHA SUA PEÇA</span>
+            <h2 id="titulo-modal-compra">Monte seu pedido</h2>
+
+            <section class="etapa-compra" id="etapa-produto">
+                <p class="produto-selecionado">
+                    Produto escolhido: <strong id="produto-selecionado"></strong>
+                </p>
+                <div class="galeria-modal" id="galeria-modal" hidden>
+                    <button class="controle-galeria" id="foto-anterior" type="button" aria-label="Ver foto anterior">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <img id="foto-modal" src="" alt="">
+                    <button class="controle-galeria" id="proxima-foto" type="button" aria-label="Ver próxima foto">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                    <p class="contador-fotos" id="contador-fotos" aria-live="polite"></p>
+                </div>
+                <p class="descricao-produto" id="descricao-produto"></p>
+                <p class="preco-selecionado" id="preco-selecionado"></p>
+                <button class="botao-continuar" id="abrir-opcoes" type="button">Comprar</button>
+            </section>
+
+            <section class="etapa-compra" id="etapa-opcoes" hidden>
+                <p class="produto-selecionado">
+                    Produto escolhido: <strong id="produto-selecionado-opcoes"></strong>
+                </p>
+                <div class="opcoes-produto">
+                    <label for="cor-produto">Cor</label>
+                    <select id="cor-produto" name="cor" required>
+                        <option value="" selected disabled>Selecione a cor</option>
+                        <option value="Branco">Branco</option>
+                        <option value="Preto">Preto</option>
+                    </select>
+                    <label for="tamanho-produto">Tamanho</label>
+                    <select id="tamanho-produto" name="tamanho" required>
+                        <option value="" selected disabled>Selecione o tamanho</option>
+                        <option value="P">P</option>
+                        <option value="M">M</option>
+                        <option value="G">G</option>
+                        <option value="GG">GG</option>
+                    </select>
+                    <label for="quantidade-produto">Quantidade</label>
+                    <input id="quantidade-produto" name="quantidade" type="number" min="1" max="99" value="1" required>
+                </div>
+                <div class="acoes-compra">
+                    <button class="botao-secundario" id="voltar-detalhes" type="button">Voltar</button>
+                    <button class="botao-continuar" id="adicionar-carrinho" type="button">
+                        <i class="fa-solid fa-cart-plus" aria-hidden="true"></i> Adicionar ao carrinho
+                    </button>
+                    <button class="botao-continuar botao-whatsapp" id="comprar-whatsapp" type="button">
+                        Comprar <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="etapa-compra" id="etapa-dados" hidden>
+                <p class="modal-descricao">Informe seu nome e CEP para enviar o pedido pelo WhatsApp.</p>
+                <label for="nome-comprador">Seu nome</label>
+                <input id="nome-comprador" name="nome" type="text" autocomplete="name" minlength="2" maxlength="100">
+                <label for="cep-comprador">CEP</label>
+                <input id="cep-comprador" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" title="Digite um CEP com 8 números." maxlength="9">
+                <label for="referencia-comprador">Complemento ou referência (opcional)</label>
+                <input id="referencia-comprador" name="referencia" type="text" autocomplete="address-line2" maxlength="100">
+                <div class="acoes-compra">
+                    <button class="botao-secundario" id="voltar-dados" type="button">Voltar</button>
+                    <button class="botao-continuar botao-whatsapp" id="enviar-whatsapp" type="button">
+                        Finalizar pelo WhatsApp <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </section>
+        </form>
+    </dialog>
     <p class="status-carrinho status-global" id="status-carrinho" role="status" aria-live="polite"></p>
     <a href="https://wa.me/5511981599583" class="whatsapp-flutuante" target="_blank" rel="noopener noreferrer" aria-label="Falar pelo WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
-    <script src="../js/script.js?v=site-20261201-produtos"></script>
+    <script src="../js/script.js?v=site-20261203-fotos2"></script>
 </body>
 </html>
