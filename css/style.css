@@ -2467,6 +2467,164 @@ footer {
     }
 }
 
+/* Catálogo de roupas */
+.pagina-roupas .pagina-cabecalho {
+    padding-bottom: 18px;
+}
+
+.pagina-roupas .pagina-cabecalho .titulo-secao {
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pagina-roupas .titulo-secao h1 {
+    margin: 14px 0 10px;
+    font-size: clamp(2.15rem, 5vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.pagina-roupas .produtos-roupas {
+    max-width: 1120px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.pagina-roupas .produto-roupa-ativo {
+    background: linear-gradient(155deg, #1c2026, #111317 72%);
+}
+
+.pagina-roupas .produto-roupa-ativo .imagem-produto {
+    background: #f5f5f2;
+}
+
+.pagina-roupas .produto-roupa-ativo .preco-produto {
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.acoes-card-produto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 46px;
+    gap: 8px;
+    align-items: stretch;
+    margin-top: auto;
+}
+
+.acoes-card-produto .botao-comprar {
+    width: 100%;
+    margin-top: 0;
+}
+
+.compartilhar-card {
+    position: relative;
+}
+
+.botao-compartilhar.abrir-opcoes-compartilhar {
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: #25282e;
+    color: #f4b400;
+    cursor: pointer;
+}
+
+.botao-compartilhar.abrir-opcoes-compartilhar:hover {
+    border-color: rgba(244, 180, 0, 0.5);
+    background: #30343b;
+}
+
+.menu-compartilhar {
+    position: absolute;
+    z-index: 20;
+    right: 0;
+    bottom: 54px;
+    width: 170px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    background: #1b1e24;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+}
+
+.menu-compartilhar button {
+    width: 100%;
+    min-height: 38px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-compartilhar button:hover {
+    background: #30343b;
+}
+
+.menu-compartilhar [data-compartilhar="whatsapp"] i {
+    color: #25d366;
+}
+
+.menu-compartilhar [data-compartilhar="instagram"] i {
+    color: #e1306c;
+}
+
+.pagina-roupas .produto-desativado {
+    padding: 12px;
+    border-radius: 16px;
+}
+
+.pagina-roupas .produto-desativado .imagem-produto {
+    margin-bottom: 10px;
+}
+
+.pagina-roupas .produto-desativado h3 {
+    margin-bottom: 4px;
+    font-size: 0.92rem;
+}
+
+.pagina-roupas .produto-desativado .preco-produto {
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+}
+
+@media (max-width: 900px) {
+    .pagina-roupas .produtos-roupas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pagina-roupas .pagina-cabecalho {
+        padding: 42px 16px 12px;
+    }
+
+    .pagina-roupas .titulo-secao h1 {
+        font-size: 2.2rem;
+    }
+
+    .pagina-roupas .produtos-roupas {
+        gap: 10px;
+    }
+
+    .acoes-card-produto {
+        grid-template-columns: minmax(0, 1fr) 42px;
+        gap: 6px;
+    }
+
+    .acoes-card-produto .botao-comprar {
+        min-height: 42px;
+    }
+
+    .botao-compartilhar.abrir-opcoes-compartilhar {
+        width: 42px;
+        height: 42px;
+    }
+}
+
 .catalogo-destaques {
     overflow: hidden;
     background:

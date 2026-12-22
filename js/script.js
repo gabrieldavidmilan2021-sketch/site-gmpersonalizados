@@ -361,6 +361,209 @@ function prepararImagensDosCards() {
     });
 }
 
+function urlCompartilhamentoProduto(card) {
+    const nome = card.dataset.produto || card.querySelector("h3")?.textContent || "Produto";
+    const slug = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return `${window.location.href.split("#")[0]}#${slug}`;
+}
+
+function mensagemCompartilhamento(card) {
+    const nome = card.dataset.produto || card.querySelector("h3")?.textContent || "Produto";
+    const preco = card.querySelector(".preco-produto")?.textContent.replace(/^Preço:\s*/i, "").trim() || "";
+    return `Olá! Tenho interesse em ${nome}${preco ? ` - ${preco}` : ""}. Pode me passar mais informações? ${urlCompartilhamentoProduto(card)}`;
+}
+
+function compartilharWhatsApp(card) {
+    const texto = mensagemCompartilhamento(card);
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+}
+
+function baixarArquivo(blob, nome) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = nome;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function carregarImagemParaCanvas(src) {
+    return new Promise((resolve, reject) => {
+        const imagem = new Image();
+        imagem.crossOrigin = "anonymous";
+        imagem.onload = () => resolve(imagem);
+        imagem.onerror = reject;
+        imagem.src = src;
+    });
+}
+
+async function criarStoryProduto(card) {
+    const imagemCard = card.querySelector(".imagem-produto img");
+    if (!imagemCard?.src) {
+        throw new Error("Imagem do produto não encontrada.");
+    }
+
+    const imagem = await carregarImagemParaCanvas(imagemCard.src);
+    const canvas = document.createElement("canvas");
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const contexto = canvas.getContext("2d");
+    const nome = card.dataset.produto || card.querySelector("h3")?.textContent || "Produto";
+    const preco = card.querySelector(".preco-produto")?.textContent.replace(/^Preço:\s*/i, "").trim() || "";
+
+    contexto.fillStyle = "#0d0f12";
+    contexto.fillRect(0, 0, canvas.width, canvas.height);
+    contexto.fillStyle = "#f4b400";
+    contexto.fillRect(0, 0, canvas.width, 28);
+
+    contexto.fillStyle = "#ffffff";
+    contexto.font = "800 54px Arial";
+    contexto.textAlign = "center";
+    contexto.fillText("G&M PERSONALIZADOS", 540, 150);
+
+    contexto.fillStyle = "#f5f5f2";
+    contexto.beginPath();
+    contexto.roundRect(75, 230, 930, 930, 38);
+    contexto.fill();
+
+    const margem = 40;
+    const areaLargura = 930 - margem * 2;
+    const areaAltura = 930 - margem * 2;
+    const escala = Math.min(areaLargura / imagem.naturalWidth, areaAltura / imagem.naturalHeight);
+    const largura = imagem.naturalWidth * escala;
+    const altura = imagem.naturalHeight * escala;
+    contexto.drawImage(imagem, 540 - largura / 2, 695 - altura / 2, largura, altura);
+
+    contexto.fillStyle = "#ffffff";
+    contexto.font = "800 68px Arial";
+    contexto.fillText(nome, 540, 1285);
+    if (preco) {
+        contexto.fillStyle = "#f4b400";
+        contexto.font = "800 74px Arial";
+        contexto.fillText(preco, 540, 1405);
+    }
+    contexto.fillStyle = "#b8bac0";
+    contexto.font = "38px Arial";
+    contexto.fillText("Roupas personalizadas", 540, 1510);
+
+    contexto.fillStyle = "#f4b400";
+    contexto.beginPath();
+    contexto.roundRect(210, 1630, 660, 120, 60);
+    contexto.fill();
+    contexto.fillStyle = "#101010";
+    contexto.font = "800 42px Arial";
+    contexto.fillText("CONFIRA PELO LINK", 540, 1708);
+
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Não foi possível criar o story.")), "image/png");
+    });
+}
+
+async function compartilharStoryInstagram(card) {
+    try {
+        const blob = await criarStoryProduto(card);
+        const nome = (card.dataset.produto || "produto").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+        const arquivo = new File([blob], `${nome}-story.png`, { type: "image/png" });
+
+        if (navigator.canShare && navigator.canShare({ files: [arquivo] }) && navigator.share) {
+            await navigator.share({
+                files: [arquivo],
+                title: card.dataset.produto || "Produto",
+                text: "G&M Personalizados"
+            });
+            informarStatus("Story pronto enviado para o compartilhamento.");
+            return;
+        }
+
+        baixarArquivo(blob, `${nome}-story.png`);
+        informarStatus("Story pronto baixado. Abra o Instagram e escolha a imagem no Stories.");
+        window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+    } catch (erro) {
+        if (erro?.name !== "AbortError") {
+            informarStatus("Não foi possível preparar o story deste produto.");
+        }
+    }
+}
+
+async function compartilharGeral(card) {
+    const dados = {
+        title: card.dataset.produto || "Produto G&M",
+        text: mensagemCompartilhamento(card),
+        url: urlCompartilhamentoProduto(card)
+    };
+
+    if (navigator.share) {
+        try {
+            await navigator.share(dados);
+            return;
+        } catch (erro) {
+            if (erro?.name === "AbortError") {
+                return;
+            }
+        }
+    }
+
+    if (navigator.clipboard) {
+        await navigator.clipboard.writeText(dados.text);
+        informarStatus("Link e mensagem copiados.");
+    }
+}
+
+function prepararBotoesCompartilhamento() {
+    document.querySelectorAll(".produto").forEach(card => {
+        if (card.querySelector(".acoes-card-produto")) {
+            return;
+        }
+
+        const botaoComprar = card.querySelector(".botao-comprar");
+        if (!botaoComprar || botaoComprar.disabled || !botaoComprar.dataset.produto) {
+            return;
+        }
+
+        const acoes = document.createElement("div");
+        acoes.className = "acoes-card-produto";
+
+        const botaoCompartilhar = document.createElement("div");
+        botaoCompartilhar.className = "compartilhar-card";
+        botaoCompartilhar.innerHTML = `
+            <button type="button" class="botao-compartilhar abrir-opcoes-compartilhar" aria-label="Opções de compartilhamento" aria-expanded="false">
+                <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+            </button>
+            <div class="menu-compartilhar" hidden>
+                <button type="button" data-compartilhar="whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                <button type="button" data-compartilhar="instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Story</button>
+                <button type="button" data-compartilhar="geral"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar</button>
+            </div>`;
+
+        botaoComprar.before(acoes);
+        acoes.append(botaoComprar, botaoCompartilhar);
+
+        const gatilho = botaoCompartilhar.querySelector(".abrir-opcoes-compartilhar");
+        const menu = botaoCompartilhar.querySelector(".menu-compartilhar");
+        gatilho.addEventListener("click", evento => {
+            evento.stopPropagation();
+            menu.hidden = !menu.hidden;
+            gatilho.setAttribute("aria-expanded", String(!menu.hidden));
+        });
+
+        botaoCompartilhar.querySelector('[data-compartilhar="whatsapp"]').addEventListener("click", () => compartilharWhatsApp(card));
+        botaoCompartilhar.querySelector('[data-compartilhar="instagram"]').addEventListener("click", () => compartilharStoryInstagram(card));
+        botaoCompartilhar.querySelector('[data-compartilhar="geral"]').addEventListener("click", () => compartilharGeral(card));
+    });
+
+    document.addEventListener("click", evento => {
+        if (!evento.target.closest(".compartilhar-card")) {
+            document.querySelectorAll(".compartilhar-card .menu-compartilhar").forEach(menu => {
+                menu.hidden = true;
+                menu.parentElement.querySelector(".abrir-opcoes-compartilhar")?.setAttribute("aria-expanded", "false");
+            });
+        }
+    });
+}
+
 function atualizarContadorCarrinho() {
     const quantidadeTotal = itensCarrinho.reduce(
         (total, item) => total + item.quantidade,
@@ -740,6 +943,7 @@ if (modalCompra && formularioCompra) {
 carregarCarrinho();
 renderizarCarrinho();
 prepararImagensDosCards();
+prepararBotoesCompartilhamento();
 
 function iniciarEfeitosVisuais() {
     const reduzirMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
