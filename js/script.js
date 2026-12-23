@@ -428,11 +428,6 @@ function prepararGaleria(card) {
 
 function prepararImagensDosCards() {
     document.querySelectorAll(".produto[data-foto-principal]").forEach(card => {
-        const nomeFoto = card.dataset.fotoPrincipal.trim();
-        if (!nomeFoto) {
-            return;
-        }
-
         const areaImagem = card.querySelector(".imagem-produto");
         if (!areaImagem) {
             return;
@@ -444,6 +439,13 @@ function prepararImagensDosCards() {
             areaImagem.append(imagem);
         }
 
+        const nomeFotoAtual = imagem.getAttribute("src")?.trim();
+        const nomeFoto = nomeFotoAtual || card.dataset.fotoPrincipal.trim();
+        if (!nomeFoto) {
+            return;
+        }
+
+        card.dataset.fotoPrincipal = nomeFoto;
         imagem.src = new URL(nomeFoto, document.baseURI).href;
         const titulo = card.querySelector("h3");
         imagem.alt = titulo ? titulo.textContent : "";
