@@ -1,6 +1,96 @@
 const CHAVE_CARRINHO = "gm-personalizados-carrinho";
 const itensCarrinho = [];
 
+function animarCurvasSazonais() {
+    const separador = document.querySelector(".separador-sazonal");
+    const canvas = document.querySelector("#curvas-sazonais");
+    if (!separador || !canvas) {
+        return;
+    }
+
+    const contexto = canvas.getContext("2d");
+    if (!contexto) {
+        return;
+    }
+
+    let largura = 0;
+    let altura = 0;
+    let frameId = 0;
+
+    function redimensionar() {
+        const escala = Math.min(window.devicePixelRatio || 1, 2);
+        const retangulo = separador.getBoundingClientRect();
+        largura = retangulo.width;
+        altura = retangulo.height;
+        canvas.width = Math.round(largura * escala);
+        canvas.height = Math.round(altura * escala);
+        canvas.style.width = `${largura}px`;
+        canvas.style.height = `${altura}px`;
+        contexto.setTransform(escala, 0, 0, escala, 0, 0);
+    }
+
+    function desenhar(tempo = 0) {
+        contexto.clearRect(0, 0, largura, altura);
+        const centroX = largura / 2;
+        const centroY = altura / 2;
+        const alcance = Math.min(largura * 0.34, 420);
+
+        for (let faixa = 0; faixa < 3; faixa += 1) {
+            const fase = tempo * 0.0007 + faixa * 0.7;
+            const ondulacao = 7 + faixa * 4;
+
+            contexto.beginPath();
+            contexto.moveTo(0, centroY + Math.sin(fase) * ondulacao);
+            contexto.bezierCurveTo(
+                centroX - alcance, centroY - 32 - faixa * 7 + Math.sin(fase) * ondulacao,
+                centroX - alcance * 0.35, centroY + 30 + faixa * 5,
+                centroX - 34, centroY
+            );
+            contexto.moveTo(largura, centroY + Math.sin(fase + Math.PI) * ondulacao);
+            contexto.bezierCurveTo(
+                centroX + alcance, centroY - 32 - faixa * 7 + Math.sin(fase) * ondulacao,
+                centroX + alcance * 0.35, centroY + 30 + faixa * 5,
+                centroX + 34, centroY
+            );
+
+            contexto.strokeStyle = faixa === 0
+                ? "rgba(244, 180, 0, 0.82)"
+                : `rgba(244, 180, 0, ${0.28 - faixa * 0.06})`;
+            contexto.lineWidth = faixa === 0 ? 1.4 : 0.8;
+            contexto.stroke();
+        }
+
+        for (let i = 0; i < 14; i += 1) {
+            const lado = i % 2 === 0 ? -1 : 1;
+            const progresso = ((tempo * 0.000035 * (lado === -1 ? 1 : -1) + i / 14) % 1 + 1) % 1;
+            const x = lado === -1
+                ? progresso * (centroX - 48)
+                : largura - progresso * (centroX - 48);
+            const y = centroY + Math.sin(progresso * Math.PI * 2 + tempo * 0.0015 + i) * (12 + i % 3 * 5);
+
+            contexto.beginPath();
+            contexto.arc(x, y, i % 4 === 0 ? 2.2 : 1.2, 0, Math.PI * 2);
+            contexto.fillStyle = i % 4 === 0 ? "rgba(255, 225, 135, 0.9)" : "rgba(244, 180, 0, 0.48)";
+            contexto.fill();
+        }
+
+        frameId = window.requestAnimationFrame(desenhar);
+    }
+
+    redimensionar();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        frameId = window.requestAnimationFrame(desenhar);
+    } else {
+        desenhar(0);
+        window.cancelAnimationFrame(frameId);
+    }
+
+    const observador = new ResizeObserver(redimensionar);
+    observador.observe(separador);
+}
+
+animarCurvasSazonais();
+
 const modalCompra = document.querySelector("#modal-compra");
 const formularioCompra = document.querySelector("#formulario-compra");
 const etapaProduto = document.querySelector("#etapa-produto");
@@ -361,11 +451,50 @@ function prepararImagensDosCards() {
     });
 }
 
-function urlCompartilhamentoProduto(card) {
-    const nome = card.dataset.produto || card.querySelector("h3")?.textContent || "Produto";
-    const slug = nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+function slugProduto(nome) {
+    return nome.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
         .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return `${window.location.href.split("#")[0]}#${slug}`;
+}
+
+function prepararLinksProdutos() {
+    const idsUsados = new Set();
+
+    document.querySelectorAll(".produto").forEach(card => {
+        const nome = card.dataset.produto || card.querySelector("h3")?.textContent || "Produto";
+        const slugBase = slugProduto(nome) || "produto";
+        let slug = slugBase;
+        let indice = 2;
+
+        while (idsUsados.has(slug) || (document.getElementById(slug) && document.getElementById(slug) !== card)) {
+            slug = `${slugBase}-${indice}`;
+            indice += 1;
+        }
+
+        idsUsados.add(slug);
+        card.id = slug;
+    });
+
+    let hashProduto = "";
+    try {
+        hashProduto = decodeURIComponent(window.location.hash.slice(1));
+    } catch {
+        hashProduto = window.location.hash.slice(1);
+    }
+    const alvo = hashProduto ? document.getElementById(hashProduto) : null;
+    if (alvo) {
+        requestAnimationFrame(() => {
+            alvo.scrollIntoView({ behavior: "smooth", block: "center" });
+            alvo.classList.add("produto-compartilhado");
+        });
+    }
+}
+
+function urlCompartilhamentoProduto(card) {
+    if (!card.id) {
+        const nome = card.dataset.produto || card.querySelector("h3")?.textContent || "Produto";
+        card.id = slugProduto(nome) || "produto";
+    }
+    return `${window.location.href.split("#")[0]}#${encodeURIComponent(card.id)}`;
 }
 
 function mensagemCompartilhamento(card) {
@@ -512,6 +641,26 @@ async function compartilharGeral(card) {
     }
 }
 
+async function copiarLinkProduto(card) {
+    const link = urlCompartilhamentoProduto(card);
+
+    try {
+        await navigator.clipboard.writeText(link);
+    } catch {
+        const campo = document.createElement("textarea");
+        campo.value = link;
+        campo.setAttribute("readonly", "");
+        campo.style.position = "fixed";
+        campo.style.opacity = "0";
+        document.body.append(campo);
+        campo.select();
+        document.execCommand("copy");
+        campo.remove();
+    }
+
+    informarStatus("Link do produto copiado.");
+}
+
 function prepararBotoesCompartilhamento() {
     document.querySelectorAll(".produto").forEach(card => {
         if (card.querySelector(".acoes-card-produto")) {
@@ -536,6 +685,7 @@ function prepararBotoesCompartilhamento() {
                 <button type="button" data-compartilhar="whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</button>
                 <button type="button" data-compartilhar="instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Story</button>
                 <button type="button" data-compartilhar="geral"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartilhar</button>
+                <button type="button" data-compartilhar="link"><i class="fa-solid fa-link" aria-hidden="true"></i> Copiar link</button>
             </div>`;
 
         botaoComprar.before(acoes);
@@ -552,6 +702,7 @@ function prepararBotoesCompartilhamento() {
         botaoCompartilhar.querySelector('[data-compartilhar="whatsapp"]').addEventListener("click", () => compartilharWhatsApp(card));
         botaoCompartilhar.querySelector('[data-compartilhar="instagram"]').addEventListener("click", () => compartilharStoryInstagram(card));
         botaoCompartilhar.querySelector('[data-compartilhar="geral"]').addEventListener("click", () => compartilharGeral(card));
+        botaoCompartilhar.querySelector('[data-compartilhar="link"]').addEventListener("click", () => copiarLinkProduto(card));
     });
 
     document.addEventListener("click", evento => {
@@ -943,6 +1094,7 @@ if (modalCompra && formularioCompra) {
 carregarCarrinho();
 renderizarCarrinho();
 prepararImagensDosCards();
+prepararLinksProdutos();
 prepararBotoesCompartilhamento();
 
 function iniciarEfeitosVisuais() {

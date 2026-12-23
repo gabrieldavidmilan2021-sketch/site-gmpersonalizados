@@ -819,6 +819,144 @@ header::after {
     font-size: 1.3rem;
 }
 
+
+/* =========================
+   BANNERS E COLEÇÕES SAZONAIS
+========================= */
+
+.banners-sazonais {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px 0;
+    background: #080808;
+}
+
+.separador-sazonal {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: clamp(72px, 9vw, 110px);
+    overflow: hidden;
+    color: #f4b400;
+    background:
+        radial-gradient(ellipse at center, rgba(244, 180, 0, 0.12), transparent 48%),
+        #080808;
+}
+
+.separador-sazonal canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.separador-detalhe {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    width: clamp(42px, 5vw, 58px);
+    height: clamp(42px, 5vw, 58px);
+    place-items: center;
+    border: 1px solid rgba(244, 180, 0, 0.72);
+    border-radius: 50%;
+    background: rgba(17, 17, 17, 0.92);
+    box-shadow:
+        0 0 24px rgba(244, 180, 0, 0.24),
+        inset 0 0 12px rgba(244, 180, 0, 0.12);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    animation: detalhe-sazonal 3.2s ease-in-out infinite;
+}
+
+@keyframes detalhe-sazonal {
+    0%, 100% {
+        transform: rotate(-8deg) scale(0.96);
+        box-shadow: 0 0 18px rgba(244, 180, 0, 0.18);
+    }
+    50% {
+        transform: rotate(8deg) scale(1.06);
+        box-shadow: 0 0 34px rgba(244, 180, 0, 0.38);
+    }
+}
+
+.banner-sazonal {
+    position: relative;
+    min-height: clamp(260px, 38vw, 520px);
+    overflow: hidden;
+    border-top: 3px solid #f4b400;
+    border-bottom: 3px solid #f4b400;
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        0 0 18px rgba(244, 180, 0, 0.12);
+}
+
+.banner-sazonal > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.68);
+}
+
+.banner-sazonal-conteudo {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.banner-sazonal-conteudo h2 {
+    max-width: 640px;
+    font-size: clamp(1.35rem, 3vw, 2.65rem);
+    line-height: 1.15;
+    text-shadow: 0 3px 18px #000;
+}
+
+.banner-sazonal-conteudo .botao-continuar {
+    width: auto;
+    margin: 0;
+}
+
+.colecao-sazonal {
+    background: #080808;
+}
+
+.colecao-sazonal:nth-of-type(even) {
+    background: #101010;
+}
+
+.produtos-sazonais {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .produtos-sazonais {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .banner-sazonal {
+        min-height: 280px;
+    }
+
+    .produtos-sazonais {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .produtos-sazonais {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 .botao-comprar:disabled,
 .botao-continuar:disabled {
     cursor: not-allowed;
@@ -2336,6 +2474,10 @@ footer {
     min-width: 0;
 }
 
+.produto[hidden] {
+    display: none !important;
+}
+
 .produto h3,
 .produto p {
     overflow-wrap: anywhere;
@@ -2509,6 +2651,21 @@ footer {
     gap: 8px;
     align-items: stretch;
     margin-top: auto;
+}
+
+.produto.produto-compartilhado {
+    animation: produto-compartilhado-destaque 2s ease;
+}
+
+@keyframes produto-compartilhado-destaque {
+    0%, 100% {
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    }
+    35% {
+        border-color: #f4b400;
+        box-shadow: 0 0 0 4px rgba(244, 180, 0, 0.16), 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
 }
 
 .acoes-card-produto .botao-comprar {
@@ -2757,5 +2914,114 @@ footer {
 
     .produto-destaque .selo-produto {
         animation: none;
+    }
+}
+
+/* Ajustes finais dos banners por tamanho de tela */
+@media (max-width: 760px) {
+    .banner {
+        height: auto;
+        min-height: 0;
+    }
+
+    .banner-arte {
+        height: clamp(230px, 58vw, 420px);
+        min-height: 0;
+    }
+
+    .banner-imagem {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .banner-conteudo {
+        gap: 10px;
+    }
+
+    .banner-conteudo h1 {
+        font-size: clamp(1.65rem, 8vw, 3.2rem);
+    }
+
+    .botao-orcamento {
+        width: auto;
+        min-height: 44px;
+        padding: 10px 18px;
+        font-size: 0.82rem;
+    }
+
+    .banner-sazonal {
+        height: clamp(190px, 48vw, 300px);
+        min-height: 0;
+    }
+
+    .banner-sazonal > img {
+        height: 100%;
+    }
+
+    .banner-sazonal-conteudo {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .banner-sazonal-conteudo h2 {
+        font-size: clamp(1.15rem, 5vw, 1.8rem);
+    }
+
+    .banner-sazonal-conteudo .botao-continuar {
+        min-height: 40px;
+        padding: 8px 16px;
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .banner-arte {
+        height: clamp(190px, 55vw, 260px);
+    }
+
+    .banner-conteudo {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .banner-conteudo h1 {
+        font-size: clamp(1.45rem, 8.5vw, 2.2rem);
+    }
+
+    .botao-orcamento {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 0.76rem;
+    }
+
+    .botao-orcamento i {
+        font-size: 1.15rem;
+    }
+
+    .redes-banner a {
+        width: 38px;
+        height: 38px;
+    }
+
+    .banner-sazonal {
+        height: clamp(170px, 52vw, 220px);
+    }
+
+    .banner-sazonal-conteudo {
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .banner-sazonal-conteudo h2 {
+        max-width: 300px;
+        font-size: clamp(1rem, 5.2vw, 1.35rem);
+    }
+
+    .banner-sazonal-conteudo .botao-continuar {
+        min-height: 38px;
+        padding: 7px 14px;
+        font-size: 0.78rem;
     }
 }
