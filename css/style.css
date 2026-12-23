@@ -826,7 +826,7 @@ header::after {
 
 .banners-sazonais {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     padding: 18px 0;
     background: #080808;
@@ -834,6 +834,7 @@ header::after {
 
 .separador-sazonal {
     position: relative;
+    grid-column: 1 / -1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -882,7 +883,8 @@ header::after {
 
 .banner-sazonal {
     position: relative;
-    min-height: clamp(260px, 38vw, 520px);
+    height: clamp(150px, 18vw, 290px);
+    min-height: 0;
     overflow: hidden;
     border-top: 3px solid #f4b400;
     border-bottom: 3px solid #f4b400;
@@ -894,7 +896,7 @@ header::after {
 .banner-sazonal > img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: fill;
     filter: brightness(0.68);
 }
 
@@ -912,8 +914,8 @@ header::after {
 }
 
 .banner-sazonal-conteudo h2 {
-    max-width: 640px;
-    font-size: clamp(1.35rem, 3vw, 2.65rem);
+    max-width: 540px;
+    font-size: clamp(1.15rem, 2.2vw, 2.1rem);
     line-height: 1.15;
     text-shadow: 0 3px 18px #000;
 }
@@ -2951,8 +2953,12 @@ footer {
         font-size: 0.82rem;
     }
 
+    .banners-sazonais {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .banner-sazonal {
-        height: clamp(190px, 48vw, 300px);
+        height: clamp(150px, 34vw, 240px);
         min-height: 0;
     }
 
@@ -3006,7 +3012,7 @@ footer {
     }
 
     .banner-sazonal {
-        height: clamp(170px, 52vw, 220px);
+        height: clamp(130px, 43vw, 190px);
     }
 
     .banner-sazonal-conteudo {
