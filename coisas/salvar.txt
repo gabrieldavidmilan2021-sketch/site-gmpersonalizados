@@ -1,3 +1,14 @@
+cd "C:\Users\Usuario\Desktop\VScode\site-gmpersonalizados"
+
 git add .
-git commit -m "Atualiza o site"
-git push
+git commit -m "Atualiza banners responsivos"
+git push origin main
+
+
+
+
+
+
+git add css/style.css
+git commit -m "Atualiza banners responsivos"
+git push origin main
